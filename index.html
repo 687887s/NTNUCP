@@ -1,29 +1,63 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base target="_top">
+    <meta name="version" content="2.0.0">
+    <title>冬季森林的露營 - NTNU CAMPING CLUB</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
         rel="stylesheet">
     <style>
-        html,
         body {
-            height: 100svh;
-            overflow: hidden;
-            background-color: #092338;
+            background: linear-gradient(to bottom, #0b1512 0%, #13251f 55%, #1c3329 100%);
             margin: 0;
             padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
         }
 
-        .loading-screen {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: white;
-            font-family: sans-serif;
+        /* 🌲 低海拔冬日森林剪影（遠景與近景） */
+        body::before {
+            content: '';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 28vh;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,200 L0,130 Q60,95 120,120 Q180,80 250,115 Q320,70 390,108 Q460,85 530,118 Q610,65 690,110 Q760,80 840,118 Q910,75 980,108 Q1060,82 1130,115 L1200,95 L1200,200 Z" fill="%230d1b16" fill-opacity="0.75"/><path d="M0,200 L0,155 L45,135 L80,158 L125,122 L165,152 L210,128 L255,158 L305,118 L345,152 L400,125 L450,158 L505,132 L560,160 L615,120 L665,152 L720,130 L775,158 L830,122 L885,155 L940,128 L995,156 L1050,124 L1110,154 L1160,132 L1200,150 L1200,200 Z" fill="%2307100d" fill-opacity="0.92"/></svg>');
+            background-size: 100% 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 🔥 營火暖光呼吸氛圍 */
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -10vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90vw;
+            height: 50vh;
+            background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.22) 0%, rgba(234, 88, 12, 0.08) 45%, transparent 72%);
+            animation: campfire-breath 4.5s ease-in-out infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes campfire-breath {
+            0%, 100% {
+                opacity: 0.75;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.06);
+            }
         }
 
         #loading-screen {
@@ -36,80 +70,18 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            /* 調整為深藍黑到田園綠漸層 */
-            background: radial-gradient(circle at center, #0c1c2e 0%, #05140f 100%);
+            background: radial-gradient(circle at 50% 65%, rgba(245, 158, 11, 0.12) 0%, rgba(11, 21, 18, 0.92) 65%, #070e0c 100%);
             z-index: 9999;
-            color: white;
-            /* 讓讀取畫面消失時有平滑的淡出效果 */
+            color: #f5efe6;
             transition: opacity 0.5s ease-out;
         }
 
-        /* 簡單的載入畫面螢火蟲 */
-        .loading-firefly {
-            position: absolute;
-            width: 5px;
-            height: 5px;
-            background: #f2e597;
-            /* 暖黃色 */
-            border-radius: 50%;
-            box-shadow: 0 0 10px #f3e79b, 0 0 20px #e2c974;
-            opacity: 0;
-            animation: lf-float infinite ease-in-out;
-            pointer-events: none;
-        }
-
-        .loading-firefly:nth-child(1) {
-            left: 15%;
-            top: 75%;
-            animation: lf-float 10s infinite;
-        }
-
-        .loading-firefly:nth-child(2) {
-            left: 80%;
-            top: 25%;
-            animation: lf-float 12s infinite 1s;
-        }
-
-        .loading-firefly:nth-child(3) {
-            left: 45%;
-            top: 85%;
-            animation: lf-float 8s infinite 2s;
-        }
-
-        .loading-firefly:nth-child(4) {
-            left: 85%;
-            top: 70%;
-            animation: lf-float 14s infinite 0.5s;
-        }
-
-        @keyframes lf-float {
-
-            0%,
-            100% {
-                transform: translate(0, 0);
-                opacity: 0;
-            }
-
-            30% {
-                opacity: 0.8;
-            }
-
-            60% {
-                transform: translate(3vw, -8vh);
-                opacity: 0.2;
-            }
-
-            80% {
-                opacity: 0.7;
-            }
-        }
-
-        /* 現代感雙環發光旋轉器 */
+        /* 雙環暖光旋轉器 */
         .loader-wrapper {
             position: relative;
-            width: 70px;
-            height: 70px;
-            margin-bottom: 35px;
+            width: 72px;
+            height: 72px;
+            margin-bottom: 32px;
         }
 
         .spinner-ring {
@@ -118,12 +90,10 @@
             height: 100%;
             border-radius: 50%;
             border: 3px solid transparent;
-            border-top-color: #e2c974;
-            /* 香檳金 */
-            border-right-color: #e2c974;
-            animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-            box-shadow: 0 0 15px rgba(226, 201, 116, 0.4);
-            /* 發光效果 */
+            border-top-color: #f59e0b;
+            border-right-color: #f59e0b;
+            animation: spin 1.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
         }
 
         .spinner-ring:nth-child(2) {
@@ -131,19 +101,17 @@
             height: 70%;
             top: 15%;
             left: 15%;
-            border-top-color: #52b788;
-            /* 稻葉綠 */
+            border-top-color: #fde68a;
             border-right-color: transparent;
-            border-left-color: #52b788;
-            animation: spin-reverse 1s linear infinite;
-            box-shadow: 0 0 10px rgba(82, 183, 136, 0.3);
+            border-left-color: #fde68a;
+            animation: spin-reverse 1.2s ease-in-out infinite;
+            box-shadow: 0 0 15px rgba(253, 230, 138, 0.35);
         }
 
         @keyframes spin {
             0% {
                 transform: rotate(0deg);
             }
-
             100% {
                 transform: rotate(360deg);
             }
@@ -153,44 +121,38 @@
             0% {
                 transform: rotate(360deg);
             }
-
             100% {
                 transform: rotate(0deg);
             }
         }
 
-        /* 標題與副標題動畫 */
         .title {
             font-size: 1.4rem;
             letter-spacing: 0.4em;
-            /* 增加字距更顯大氣 */
             font-weight: 800;
-            margin-bottom: 12px;
-            /* 金屬光澤漸層字 */
-            background: linear-gradient(to right, #ffffff, #e2c974);
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #f5efe6, #fde68a, #f59e0b);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: pulse-text 2s ease-in-out infinite;
+            animation: pulse-text 3s ease-in-out infinite;
         }
 
         .subtitle {
             font-size: 0.95rem;
-            opacity: 0.7;
-            letter-spacing: 0.1em;
+            color: #d6d3cd;
+            opacity: 0.8;
+            letter-spacing: 0.25em;
             animation: fade-up 1s ease-out;
         }
 
         @keyframes pulse-text {
-
-            0%,
-            100% {
-                opacity: 0.8;
-                filter: drop-shadow(0 0 2px rgba(226, 201, 116, 0));
+            0%, 100% {
+                opacity: 0.85;
+                filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0));
             }
-
             50% {
                 opacity: 1;
-                filter: drop-shadow(0 0 8px rgba(226, 201, 116, 0.6));
+                filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.45));
             }
         }
 
@@ -199,9 +161,8 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
-
             to {
-                opacity: 0.7;
+                opacity: 0.8;
                 transform: translateY(0);
             }
         }
@@ -210,32 +171,30 @@
 
 <body>
     <div id="loading-screen">
-        <div class="loading-firefly"></div>
-        <div class="loading-firefly"></div>
-        <div class="loading-firefly"></div>
-        <div class="loading-firefly"></div>
         <div class="loader-wrapper">
             <div class="spinner-ring"></div>
             <div class="spinner-ring"></div>
         </div>
         <div class="title">NTNU CAMPING CLUB</div>
+        <div class="subtitle">冬季森林的露營</div>
     </div>
 
-    <iframe id="content-frame" style="width: 100%; height: 100svh; border: none; display: none;"></iframe>
+    <iframe id="content-frame" style="width: 100%; height: 100vh; border: none; display: none;"></iframe>
 
     <script>
         window.onload = function () {
+            const VERSION = '2.0.0';
             // 1. 判斷裝置
             var mode = (window.innerWidth > 1000) ? 'pc' : 'mobile';
-            console.log("偵測到模式:", mode);
+            console.log("偵測到模式:", mode, "版本:", VERSION);
 
-            const VERSION = '2.0.18-Release';
-            // 2. 決定要讀取的檔案名稱
+            // 2. 決定要讀取的檔案名稱 (加入版本號以避免快取問題)
             var targetPage = (mode === 'pc') ? 'information.html' : 'information_phone.html';
+            targetPage += '?v=' + VERSION;
 
             // 3. 使用 iframe 載入以避免 Tailwind 重複載入的效能問題
             var frame = document.getElementById('content-frame');
-            frame.src = targetPage + '?v=' + VERSION;
+            frame.src = targetPage;
 
             frame.onload = function () {
                 frame.style.display = 'block';
