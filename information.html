@@ -13,55 +13,64 @@
         rel="stylesheet">
 
     <style>
+        :root {
+            --land-base-color: #040a07;
+        }
+
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background: radial-gradient(ellipse at 50% 20%, rgba(56, 94, 79, 0.42) 0%, rgba(16, 33, 27, 0.9) 56%, #07100c 100%),
-                        linear-gradient(180deg, #213c33 0%, #13261f 55%, #07100c 100%);
-            color: #f5efe6;
+            color: #efeee1;
             overflow: hidden;
             margin: 0;
+            background-color: #040a07;
         }
 
-        /* 🌲 純原生 CSS + SVG 朦朧森林露營場景 */
-        .forest-backdrop {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -2;
+        #slides-container {
+            width: 100%;
+            height: 100svh;
+            position: relative;
             overflow: hidden;
+            z-index: 5;
         }
 
-        /* 遠景柔焦杉林與闊葉樹（空氣透視） */
-        .forest-far {
-            position: absolute;
+        /* 🌲 低海拔冬日森林夜霧背景容器（第 0 頁清晰，內頁景深模糊） */
+        #bg-container {
+            position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
-            filter: blur(3px);
-            opacity: 0.78;
+            z-index: 1;
+            background: linear-gradient(180deg, #162922 0%, #1a3128 36%, #0c1b15 76%, #040a07 100%);
+            transition: filter 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), brightness 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
         }
 
-        /* 🌫️ 流動山嵐霧帶 */
-        .mist-band {
+        .bg-blurred {
+            filter: blur(3.5px) brightness(0.86);
+        }
+
+        /* 🌫️ 流動山林霧氣層（塑造森林朦朧感） */
+        .mist-layer {
             position: absolute;
             left: -15%;
             width: 130%;
             border-radius: 50%;
-            filter: blur(34px);
+            filter: blur(38px);
             pointer-events: none;
+            z-index: 1;
         }
 
         .mist-back {
-            bottom: 24vh;
-            height: 28vh;
-            background: radial-gradient(ellipse at center, rgba(186, 214, 203, 0.16) 0%, rgba(140, 180, 165, 0.06) 55%, transparent 80%);
+            bottom: 22vh;
+            height: 30vh;
+            background: radial-gradient(ellipse at center, rgba(195, 220, 210, 0.14) 0%, rgba(145, 182, 168, 0.05) 55%, transparent 80%);
             animation: mist-drift 22s ease-in-out infinite alternate;
         }
 
-        .mist-mid {
-            bottom: 6vh;
-            height: 24vh;
-            background: radial-gradient(ellipse at center, rgba(203, 224, 215, 0.12) 0%, rgba(120, 160, 145, 0.04) 55%, transparent 80%);
+        .mist-front {
+            bottom: 9vh;
+            height: 22vh;
+            background: radial-gradient(ellipse at center, rgba(210, 230, 222, 0.10) 0%, rgba(130, 168, 152, 0.04) 55%, transparent 80%);
             animation: mist-drift-rev 28s ease-in-out infinite alternate;
         }
 
@@ -75,210 +84,278 @@
             100% { transform: translateX(-4%) scaleY(0.95); opacity: 0.65; }
         }
 
-        /* 中景與前景露營森林層 */
-        .forest-mid {
+        /* 🌲 遠景朦朧杉林（立於底座後方） */
+        .distant-forest {
             position: absolute;
-            inset: 0;
+            bottom: 11vh;
+            left: 0;
             width: 100%;
-            height: 100%;
-            filter: blur(0.6px);
+            height: 82vh;
+            z-index: 1;
+            pointer-events: none;
+            filter: blur(2.4px);
+            opacity: 0.72;
         }
 
-        .forest-fore {
+        /* 🌳 中景兩側林木框景 */
+        .mid-forest {
             position: absolute;
-            inset: 0;
+            bottom: 11vh;
+            left: 0;
             width: 100%;
-            height: 100%;
-        }
-
-        /* 🔥 飄逸營火火光環境映照閃動 */
-        .firelight-glow-main {
-            position: fixed;
-            left: 6vw;
-            bottom: -6vh;
-            width: 42vw;
-            height: 46vh;
-            background: radial-gradient(ellipse at 38% 72%, rgba(251, 146, 60, 0.30) 0%, rgba(245, 158, 11, 0.14) 38%, transparent 72%);
-            filter: blur(22px);
-            animation: firelight-dance 2.8s ease-in-out infinite;
-            z-index: -1;
+            height: 89vh;
+            z-index: 2;
             pointer-events: none;
         }
 
-        .firelight-glow-tent {
-            position: fixed;
-            right: 4vw;
-            bottom: 4vh;
-            width: 34vw;
-            height: 36vh;
-            background: radial-gradient(ellipse at 65% 65%, rgba(251, 191, 36, 0.18) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 75%);
-            filter: blur(24px);
-            animation: tent-warmth 4.5s ease-in-out infinite;
-            z-index: -1;
+        /* ⬛ 實心林地底座（讓所有地景物件穩穩紮根） */
+        .land-base {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 12vh;
+            background-color: var(--land-base-color);
+            z-index: 3;
             pointer-events: none;
         }
 
-        @keyframes firelight-dance {
-            0%, 100% { opacity: 0.72; transform: scale(0.96) translate(0, 0); }
-            18% { opacity: 1; transform: scale(1.06) translate(6px, -5px); }
-            41% { opacity: 0.80; transform: scale(0.99) translate(-4px, 2px); }
-            67% { opacity: 0.96; transform: scale(1.08) translate(4px, -4px); }
-            84% { opacity: 0.76; transform: scale(0.97) translate(-3px, 1px); }
+        /* ⛺ 紮根於地景的露營帳篷剪影 */
+        .tent-container {
+            position: absolute;
+            bottom: 11.2vh;
+            right: 11%;
+            width: 230px;
+            height: 132px;
+            z-index: 2;
+            pointer-events: none;
         }
 
-        @keyframes tent-warmth {
-            0%, 100% { opacity: 0.75; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.06); }
+        .tent-ground-spill {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 55px;
+            background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.06) 55%, transparent 80%);
+            filter: blur(10px);
+            animation: tent-breathe 5s ease-in-out infinite;
         }
 
-        /* 營火火焰非對稱搖曳 */
-        .flame-outer {
-            transform-origin: 268px 752px;
-            animation: flame-sway-1 1.35s ease-in-out infinite;
-        }
-
-        .flame-mid {
-            transform-origin: 268px 752px;
-            animation: flame-sway-2 1.05s ease-in-out infinite;
-        }
-
-        .flame-inner {
-            transform-origin: 268px 752px;
-            animation: flame-sway-3 0.85s ease-in-out infinite;
-        }
-
-        .smoke-curl-1 {
-            animation: smoke-rise 4.6s ease-out infinite;
-        }
-
-        .smoke-curl-2 {
-            animation: smoke-rise 5.4s ease-out infinite 2.1s;
-        }
-
-        @keyframes flame-sway-1 {
-            0%, 100% { transform: scaleY(1) skewX(0deg) rotate(0deg); }
-            28% { transform: scaleY(1.12) skewX(-6deg) rotate(-2deg); }
-            62% { transform: scaleY(0.93) skewX(5deg) rotate(2deg); }
-        }
-
-        @keyframes flame-sway-2 {
-            0%, 100% { transform: scaleY(1) skewX(0deg); }
-            38% { transform: scaleY(0.89) skewX(7deg); }
-            74% { transform: scaleY(1.14) skewX(-5deg); }
-        }
-
-        @keyframes flame-sway-3 {
-            0%, 100% { transform: scale(1); opacity: 0.92; }
-            50% { transform: scale(1.08, 1.16); opacity: 1; }
-        }
-
-        @keyframes smoke-rise {
-            0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
-            25% { opacity: 0.35; }
-            75% { opacity: 0.16; }
-            100% { transform: translateY(-65px) translateX(18px) scale(1.45); opacity: 0; }
-        }
-
-        /* 💡 串燈暖光微閃 */
-        .bulb-glow {
-            animation: bulb-twinkle var(--twinkle, 4s) ease-in-out infinite;
-            animation-delay: var(--delay, 0s);
-        }
-
-        @keyframes bulb-twinkle {
+        @keyframes tent-breathe {
             0%, 100% { opacity: 0.78; }
             50% { opacity: 1; }
         }
 
-        /* ✨ 飄散餘燼火星 */
-        .embers {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .ember {
+        /* 🔥 紮根於地景的木柴營火 ＋ 柔焦飄逸火光閃動 */
+        .campfire-container {
             position: absolute;
-            bottom: 14vh;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: #fde047;
-            box-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(234, 88, 12, 0.8);
-            opacity: 0;
-            animation: float-ember var(--dur, 7.5s) ease-out infinite;
-            animation-delay: var(--delay, 0s);
-            left: var(--x, 19%);
+            bottom: 11.2vh;
+            left: 12%;
+            width: 210px;
+            height: 160px;
+            z-index: 2;
+            pointer-events: none;
         }
 
-        @keyframes float-ember {
-            0% {
-                transform: translateY(0) translateX(0) scale(0.9);
-                opacity: 0;
-            }
-            12% {
-                opacity: 0.9;
-            }
-            55% {
-                transform: translateY(-28vh) translateX(var(--drift, 24px)) scale(0.7);
-                opacity: 0.55;
-            }
-            100% {
-                transform: translateY(-58vh) translateX(calc(var(--drift, 24px) * -0.4)) scale(0.2);
-                opacity: 0;
-            }
+        .firelight-wash {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 440px;
+            height: 280px;
+            background: radial-gradient(ellipse at 50% 72%, rgba(251, 146, 60, 0.24) 0%, rgba(245, 158, 11, 0.10) 40%, transparent 74%);
+            filter: blur(22px);
+            mix-blend-mode: screen;
+            animation: fire-flicker-aura 6s infinite;
         }
 
-        /* 🍂 冬日森林落葉飄落 */
-        .leaves-layer {
-            position: fixed;
+        .firelight-core-glow {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 95px;
+            background: radial-gradient(ellipse at 50% 70%, rgba(254, 240, 138, 0.55) 0%, rgba(249, 115, 22, 0.28) 45%, transparent 75%);
+            filter: blur(8px);
+            mix-blend-mode: screen;
+            animation: fire-flicker-core 3.2s infinite;
+        }
+
+        .campfire-flames-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .flame-tongue-1 {
+            transform-origin: 105px 146px;
+            filter: blur(1.4px);
+            animation: tongue-sway-1 1.6s ease-in-out infinite;
+        }
+
+        .flame-tongue-2 {
+            transform-origin: 105px 146px;
+            filter: blur(1px);
+            animation: tongue-sway-2 1.25s ease-in-out infinite;
+        }
+
+        .flame-tongue-3 {
+            transform-origin: 105px 146px;
+            filter: blur(0.8px);
+            animation: tongue-sway-3 0.95s ease-in-out infinite;
+        }
+
+        @keyframes fire-flicker-aura {
+            0%, 100% { opacity: 0.78; transform: translateX(-50%) scale(1); }
+            14% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+            28% { opacity: 0.68; transform: translateX(-49%) scale(0.97); }
+            45% { opacity: 0.95; transform: translateX(-51%) scale(1.04); }
+            62% { opacity: 0.74; transform: translateX(-50%) scale(0.98); }
+            79% { opacity: 1; transform: translateX(-50%) scale(1.07); }
+        }
+
+        @keyframes fire-flicker-core {
+            0%, 100% { opacity: 0.85; transform: translateX(-50%) scale(1); }
+            33% { opacity: 1; transform: translateX(-49%) scale(1.08, 1.12); }
+            66% { opacity: 0.76; transform: translateX(-51%) scale(0.95, 0.96); }
+        }
+
+        @keyframes tongue-sway-1 {
+            0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 0.75; }
+            35% { transform: scaleY(1.14) skewX(-7deg); opacity: 0.92; }
+            70% { transform: scaleY(0.92) skewX(6deg); opacity: 0.7; }
+        }
+
+        @keyframes tongue-sway-2 {
+            0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 0.85; }
+            42% { transform: scaleY(0.88) skewX(8deg); opacity: 0.72; }
+            78% { transform: scaleY(1.16) skewX(-5deg); opacity: 0.96; }
+        }
+
+        @keyframes tongue-sway-3 {
+            0%, 100% { transform: scale(1); opacity: 0.88; }
+            50% { transform: scale(1.06, 1.18); opacity: 1; }
+        }
+
+        /* 🌿 隨風擺動林下草叢與蕨類（遮住底座接縫） */
+        .crops-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 17vh;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            z-index: 4;
+        }
+
+        .crops-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .crop-back {
+            fill: #05120c;
+            transform-origin: bottom center;
+            animation: sway-back 12s ease-in-out infinite;
+        }
+
+        .crop-middle {
+            fill: #071910;
+            transform-origin: bottom center;
+            animation: sway-middle 8.5s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        .crop-front {
+            fill: #0a2216;
+            transform-origin: bottom center;
+            animation: sway-front 6s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+
+        @keyframes sway-back {
+            0%, 100% { transform: skewX(-0.5deg); }
+            35% { transform: skewX(1.8deg); }
+            70% { transform: skewX(-1.2deg); }
+        }
+
+        @keyframes sway-middle {
+            0%, 100% { transform: skewX(0.4deg); }
+            40% { transform: skewX(-2.5deg); }
+            75% { transform: skewX(1.6deg); }
+        }
+
+        @keyframes sway-front {
+            0%, 100% { transform: skewX(-0.8deg); }
+            30% { transform: skewX(3.4deg); }
+            65% { transform: skewX(-1.8deg); }
+        }
+
+        /* ✨ 營火飄升餘燼 */
+        .embers-container {
+            position: absolute;
             inset: 0;
             pointer-events: none;
-            z-index: -1;
+            z-index: 3;
+        }
+
+        .ember-dot {
+            position: absolute;
+            bottom: 15vh;
+            width: 4.5px;
+            height: 4.5px;
+            background: #fde047;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #f59e0b, 0 0 16px rgba(234, 88, 12, 0.8);
+            filter: blur(0.4px);
+            opacity: 0;
+            animation: ember-rise var(--dur, 9s) ease-out infinite;
+            animation-delay: var(--delay, 0s);
+            left: var(--x, 18%);
+        }
+
+        @keyframes ember-rise {
+            0% { transform: translate(0, 0) scale(0.9); opacity: 0; }
+            15% { opacity: 0.85; }
+            55% { transform: translate(var(--dx, 24px), -26vh) scale(0.7); opacity: 0.45; }
+            100% { transform: translate(calc(var(--dx, 24px) * -0.4), -52vh) scale(0.2); opacity: 0; }
+        }
+
+        /* 🍂 冬日樹葉飄落效果 */
+        .leaves-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
             overflow: hidden;
         }
 
         .leaf-drop {
             position: absolute;
-            top: -40px;
-            width: var(--size, 18px);
-            height: var(--size, 18px);
+            top: -30px;
+            width: var(--size, 15px);
+            height: var(--size, 15px);
             opacity: 0;
-            animation: leaf-fall var(--dur, 14s) linear infinite;
+            animation: leaf-fall var(--dur, 15s) linear infinite;
             animation-delay: var(--delay, 0s);
             left: var(--x, 50%);
         }
 
         @keyframes leaf-fall {
-            0% {
-                transform: translateY(-20px) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: var(--op, 0.5);
-            }
-            35% {
-                transform: translateY(34vh) translateX(var(--sway, 42px)) rotate(110deg);
-            }
-            68% {
-                transform: translateY(68vh) translateX(calc(var(--sway, 42px) * -0.5)) rotate(240deg);
-            }
-            90% {
-                opacity: var(--op, 0.5);
-            }
-            100% {
-                transform: translateY(108vh) translateX(var(--sway, 42px)) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        #slides-container {
-            width: 100%;
-            height: 100vh;
-            position: relative;
-            overflow: hidden;
+            0% { transform: translateY(-15px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: var(--op, 0.42); }
+            38% { transform: translateY(36vh) translateX(var(--sway, 42px)) rotate(120deg); }
+            72% { transform: translateY(72vh) translateX(calc(var(--sway, 42px) * -0.5)) rotate(250deg); }
+            90% { opacity: var(--op, 0.42); }
+            100% { transform: translateY(105vh) translateX(var(--sway, 42px)) rotate(360deg); opacity: 0; }
         }
 
         .slide {
@@ -291,7 +368,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 2.5rem 3rem 5.5rem 3rem;
+            padding: 2.5rem 3rem;
             box-sizing: border-box;
             background: transparent;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -303,7 +380,7 @@
             font-size: 3.1rem;
             font-weight: 900;
             margin-bottom: 1.8rem;
-            color: #f5efe6;
+            color: #efeee1;
             width: 100%;
             max-width: 68rem;
             text-align: left;
@@ -323,27 +400,26 @@
             font-weight: 400;
         }
 
-        /* 冬日森林磨砂玻璃卡片質感 */
+        /* 承襲上次的純淨玻璃卡片質感 */
         .card-bg {
-            background-color: rgba(11, 24, 19, 0.64);
-            border: 1px solid rgba(251, 191, 36, 0.22);
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 1.5rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(245, 158, 11, 0.04);
-            backdrop-filter: blur(13px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
 
         /* 導航按鈕 */
         .nav-button {
             position: fixed;
             z-index: 50;
-            bottom: 2rem;
-            background-color: rgba(245, 239, 230, 0.12);
+            bottom: 2.5rem;
+            background-color: rgba(239, 238, 225, 0.15);
             backdrop-filter: blur(10px);
-            color: #f5efe6;
-            border: 2px solid rgba(251, 191, 36, 0.32);
+            color: #efeee1;
+            border: 2px solid rgba(239, 238, 225, 0.3);
             border-radius: 50%;
-            width: 3.75rem;
-            height: 3.75rem;
+            width: 4rem;
+            height: 4rem;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -353,12 +429,11 @@
 
         .nav-button:hover {
             background-color: rgba(245, 158, 11, 0.55);
-            border-color: #fbbf24;
-            transform: scale(1.08);
+            transform: scale(1.1);
         }
 
         .nav-button:active {
-            transform: scale(0.92);
+            transform: scale(0.9);
         }
 
         .nav-button:disabled {
@@ -374,19 +449,6 @@
             right: 3rem;
         }
 
-        #slide-counter {
-            position: fixed;
-            z-index: 50;
-            bottom: 2.6rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1.2rem;
-            line-height: 1;
-            color: rgba(245, 239, 230, 0.72);
-            font-weight: 900;
-            letter-spacing: 0.4rem;
-        }
-
         /* 表格樣式 */
         table {
             width: 100%;
@@ -395,7 +457,7 @@
 
         td {
             padding: 1.15rem 0.75rem;
-            border-bottom: 1px solid rgba(245, 239, 230, 0.1);
+            border-bottom: 1px solid rgba(239, 238, 225, 0.1);
             font-size: 1.25rem;
             font-weight: 700;
             text-align: center;
@@ -406,7 +468,7 @@
         }
 
         .warning-tag {
-            color: #fb7185;
+            color: #f87171;
             font-weight: 900;
         }
 
@@ -433,299 +495,186 @@
 
         .toc-item:hover {
             background-color: rgba(245, 158, 11, 0.25);
-            border-color: rgba(251, 191, 36, 0.5);
             transform: translateX(10px);
         }
 
         .toc-item::after {
             content: '→';
-            color: #fbbf24;
-            opacity: 0.8;
+            opacity: 0.7;
         }
     </style>
 </head>
 
 <body>
-    <!-- 🌲 純原生 SVG + CSS 朦朧森林與營地背景 -->
-    <div class="forest-backdrop" aria-hidden="true">
-        <!-- 第 1 層：遠景柔焦杉林與闊葉林 -->
-        <svg class="forest-far" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <g fill="#1c392f">
-                <path d="M110,900 L116,240 L132,240 L140,900 Z" />
-                <polygon points="124,135 65,290 183,290" />
-                <polygon points="124,205 52,375 196,375" />
+    <!-- 🌲 獨立背景容器：第 0 頁清晰、第 1 頁起景深模糊 -->
+    <div id="bg-container" aria-hidden="true">
+        <!-- 遠景朦朧森林剪影（紮根於底座頂端） -->
+        <svg class="distant-forest" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+            <g fill="#0e2018">
+                <!-- 有機多層針葉杉與闊葉樹群 -->
+                <path d="M55,600 L59,180 L67,180 L72,600 Z" />
+                <path d="M63,75 L25,210 L46,205 L18,325 L48,320 L14,455 L112,455 L78,320 L108,325 L80,205 L101,210 Z" />
 
-                <path d="M295,900 L303,185 L323,185 L331,900 Z" />
-                <circle cx="313" cy="200" r="95" />
-                <circle cx="255" cy="245" r="68" />
-                <circle cx="370" cy="252" r="64" />
+                <path d="M210,600 L215,120 L226,120 L232,600 Z" />
+                <path d="M220,35 L175,180 L200,175 L165,305 L202,298 L160,445 L280,445 L238,298 L275,305 L240,175 L265,180 Z" />
 
-                <path d="M480,900 L486,280 L500,280 L506,900 Z" />
-                <polygon points="493,170 442,310 544,310" />
-                <polygon points="493,235 432,385 554,385" />
+                <path d="M390,600 L395,190 L404,190 L409,600 Z" />
+                <path d="M400,105 L368,235 L385,230 L356,355 L444,355 L415,230 L432,235 Z" />
 
-                <path d="M640,900 L646,260 L662,260 L668,900 Z" />
-                <circle cx="654" cy="270" r="80" />
-                <circle cx="602" cy="308" r="56" />
+                <path d="M560,600 L564,225 L573,225 L577,600 Z" />
+                <path d="M568,145 L536,275 L555,270 L525,390 L611,390 L581,270 L600,275 Z" />
 
-                <path d="M815,900 L821,250 L836,250 L842,900 Z" />
-                <polygon points="828,155 776,295 880,295" />
-                <polygon points="828,225 766,375 890,375" />
+                <path d="M745,600 L749,210 L758,210 L762,600 Z" />
+                <path d="M753,125 L718,260 L738,255 L708,378 L798,378 L768,255 L788,260 Z" />
 
-                <path d="M1015,900 L1022,190 L1042,190 L1050,900 Z" />
-                <circle cx="1032" cy="205" r="96" />
-                <circle cx="972" cy="250" r="68" />
-                <circle cx="1090" cy="248" r="66" />
+                <path d="M925,600 L930,170 L940,170 L945,600 Z" />
+                <path d="M935,80 L895,215 L918,210 L884,342 L986,342 L952,210 L975,215 Z" />
 
-                <path d="M1230,900 L1236,225 L1252,225 L1258,900 Z" />
-                <polygon points="1244,130 1188,280 1300,280" />
-                <polygon points="1244,200 1178,365 1310,365" />
+                <path d="M1115,600 L1120,135 L1132,135 L1138,600 Z" />
+                <path d="M1126,45 L1080,190 L1106,184 L1070,315 L1182,315 L1146,184 L1172,190 Z" />
 
-                <path d="M1370,900 L1375,265 L1390,265 L1396,900 Z" />
-                <circle cx="1382" cy="275" r="85" />
+                <path d="M1305,600 L1310,165 L1321,165 L1326,600 Z" />
+                <path d="M1315,72 L1272,212 L1296,206 L1264,340 L1366,340 L1334,206 L1358,212 Z" />
             </g>
         </svg>
 
-        <!-- 第 2 層：林間流動薄霧帶 -->
-        <div class="mist-band mist-back"></div>
+        <!-- 林間流動薄霧帶 -->
+        <div class="mist-layer mist-back"></div>
 
-        <!-- 第 3 層：中景林木、暖黃串燈與右側發光露營帳篷 -->
-        <svg class="forest-mid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <defs>
-                <radialGradient id="bulbHalo" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
-                    <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.45" />
-                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-                </radialGradient>
-                <radialGradient id="tentInteriorGlow" cx="50%" cy="68%" r="58%">
-                    <stop offset="0%" stop-color="#fef08a" />
-                    <stop offset="52%" stop-color="#f59e0b" />
-                    <stop offset="100%" stop-color="#9a3412" />
-                </radialGradient>
-                <radialGradient id="tentGroundGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34" />
-                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
-                </radialGradient>
-            </defs>
+        <!-- 中景左右老樹幹與天然伸展枝葉框景（紮根於底座） -->
+        <svg class="mid-forest" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice">
+            <g fill="#06120c">
+                <!-- 左側主樹幹與分枝 -->
+                <path d="M-15,720 L-15,0 L48,0 C44,240 48,500 72,720 Z" />
+                <path d="M35,190 Q125,140 220,75 Q145,155 42,225 Z" />
+                <path d="M22,95 Q95,60 155,10 Q105,80 30,125 Z" />
+                <path d="M155,720 L160,120 L176,120 L184,720 Z" opacity="0.65" />
+                <!-- 自然枝葉簇剪影（非大圓球） -->
+                <path d="M0,0 L280,0 Q235,52 175,45 Q135,92 75,78 Q35,120 0,105 Z" />
+                <path d="M125,85 Q175,40 245,65 Q215,105 155,112 Z" opacity="0.85" />
 
-            <!-- 中景左右闊葉林木與樹枝 -->
-            <g fill="#12261e">
-                <!-- 左側中景樹 -->
-                <path d="M135,900 C142,640 138,340 128,0 L176,0 C170,340 176,640 194,900 Z" />
-                <path d="M168,260 Q255,215 335,145 Q275,230 170,295 Z" />
-                <path d="M140,390 Q75,355 20,305 Q65,375 138,425 Z" />
-                <circle cx="155" cy="95" r="130" />
-                <circle cx="265" cy="125" r="95" />
-                <circle cx="60" cy="145" r="105" />
-
-                <!-- 右側中景樹 -->
-                <path d="M1248,900 C1262,640 1268,340 1264,0 L1312,0 C1304,340 1300,640 1308,900 Z" />
-                <path d="M1268,245 Q1185,200 1110,130 Q1170,215 1266,280 Z" />
-                <circle cx="1285" cy="90" r="135" />
-                <circle cx="1175" cy="120" r="95" />
-                <circle cx="1385" cy="150" r="105" />
-            </g>
-
-            <!-- 林地柔和起伏 -->
-            <path d="M0,745 Q360,715 720,738 Q1080,758 1440,728 L1440,900 L0,900 Z" fill="#0d1d17" />
-
-            <!-- 💡 暖黃露營串燈（左、右垂掛及上方連接） -->
-            <g>
-                <path d="M60,115 Q265,245 480,140" stroke="#292524" stroke-width="2" fill="none" opacity="0.85" />
-                <path d="M960,135 Q1175,240 1385,110" stroke="#292524" stroke-width="2" fill="none" opacity="0.85" />
-                <path d="M480,140 Q720,95 960,135" stroke="#292524" stroke-width="1.5" fill="none" opacity="0.45" />
-
-                <!-- 左串燈泡 -->
-                <g class="bulb-glow" style="--twinkle: 3.6s; --delay: 0s;">
-                    <circle cx="128" cy="147" r="18" fill="url(#bulbHalo)" />
-                    <circle cx="128" cy="147" r="3.5" fill="#fef08a" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 4.2s; --delay: 0.9s;">
-                    <circle cx="205" cy="176" r="20" fill="url(#bulbHalo)" />
-                    <circle cx="205" cy="176" r="4" fill="#fef08a" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 3.8s; --delay: 1.7s;">
-                    <circle cx="288" cy="186" r="22" fill="url(#bulbHalo)" />
-                    <circle cx="288" cy="186" r="4.2" fill="#fde047" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 4.5s; --delay: 0.4s;">
-                    <circle cx="372" cy="176" r="19" fill="url(#bulbHalo)" />
-                    <circle cx="372" cy="176" r="3.8" fill="#fef08a" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 3.9s; --delay: 1.2s;">
-                    <circle cx="445" cy="154" r="17" fill="url(#bulbHalo)" />
-                    <circle cx="445" cy="154" r="3.4" fill="#fef08a" />
-                </g>
-
-                <!-- 右串燈泡 -->
-                <g class="bulb-glow" style="--twinkle: 4.1s; --delay: 0.6s;">
-                    <circle cx="995" cy="150" r="17" fill="url(#bulbHalo)" />
-                    <circle cx="995" cy="150" r="3.4" fill="#fef08a" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 3.7s; --delay: 1.4s;">
-                    <circle cx="1072" cy="174" r="20" fill="url(#bulbHalo)" />
-                    <circle cx="1072" cy="174" r="3.8" fill="#fef08a" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 4.4s; --delay: 0.2s;">
-                    <circle cx="1156" cy="183" r="22" fill="url(#bulbHalo)" />
-                    <circle cx="1156" cy="183" r="4.2" fill="#fde047" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 3.5s; --delay: 1.9s;">
-                    <circle cx="1240" cy="172" r="20" fill="url(#bulbHalo)" />
-                    <circle cx="1240" cy="172" r="4" fill="#fef08a" />
-                </g>
-                <g class="bulb-glow" style="--twinkle: 4.3s; --delay: 0.8s;">
-                    <circle cx="1318" cy="144" r="18" fill="url(#bulbHalo)" />
-                    <circle cx="1318" cy="144" r="3.5" fill="#fef08a" />
-                </g>
-            </g>
-
-            <!-- ⛺ 發光露營帳篷（右側空地） -->
-            <g transform="translate(1065, 585)">
-                <ellipse cx="95" cy="148" rx="135" ry="26" fill="url(#tentGroundGlow)" />
-                <!-- 營繩 -->
-                <line x1="78" y1="12" x2="-8" y2="145" stroke="#a8a29e" stroke-width="1.3" opacity="0.5" />
-                <line x1="115" y1="18" x2="215" y2="142" stroke="#a8a29e" stroke-width="1.3" opacity="0.5" />
-                <!-- 帳篷外帳主體與側面 -->
-                <polygon points="78,12 10,142 146,142" fill="#2c4a3e" stroke="#4f7e68" stroke-width="2" />
-                <polygon points="78,12 146,142 186,128 115,18" fill="#182e25" stroke="#2c4a3e" stroke-width="1.5" />
-                <!-- 帳篷內部透出暖光 -->
-                <polygon points="78,42 44,142 112,142" fill="url(#tentInteriorGlow)" />
-                <!-- 拉開的帳篷門簾 -->
-                <path d="M78,42 L56,142 L40,142 Z" fill="#172a22" opacity="0.88" />
-                <path d="M78,42 L100,142 L116,142 Z" fill="#172a22" opacity="0.88" />
-                <!-- 帳門小提燈 -->
-                <circle cx="78" cy="64" r="4" fill="#fef9c3" />
+                <!-- 右側主樹幹與分枝 -->
+                <path d="M1455,720 L1455,0 L1392,0 C1396,240 1392,500 1368,720 Z" />
+                <path d="M1405,210 Q1315,155 1225,90 Q1295,172 1398,245 Z" />
+                <path d="M1418,100 Q1345,65 1285,15 Q1335,85 1410,130 Z" />
+                <path d="M1276,720 L1282,110 L1298,110 L1304,720 Z" opacity="0.65" />
+                <path d="M1440,0 L1160,0 Q1205,55 1265,48 Q1305,94 1365,80 Q1405,122 1440,108 Z" />
+                <path d="M1315,92 Q1265,45 1195,72 Q1225,112 1285,118 Z" opacity="0.85" />
             </g>
         </svg>
 
-        <!-- 第 4 層：低空霧氣與前景石圈營火、蕨類、老樹框景 -->
-        <div class="mist-band mist-mid"></div>
+        <!-- ⛺ 露營帳篷剪影（紮實嵌入 .land-base 頂緣） -->
+        <div class="tent-container">
+            <div class="tent-ground-spill"></div>
+            <svg viewBox="0 0 230 132" fill="none" class="w-full h-full">
+                <defs>
+                    <radialGradient id="tentDoorWarmth" cx="50%" cy="72%" r="55%">
+                        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.92" />
+                        <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.58" />
+                        <stop offset="100%" stop-color="#b45309" stop-opacity="0.12" />
+                    </radialGradient>
+                </defs>
+                <!-- 營繩釘入地面底座 -->
+                <line x1="78" y1="22" x2="6" y2="132" stroke="#08140e" stroke-width="1.3" opacity="0.7" />
+                <line x1="125" y1="26" x2="220" y2="132" stroke="#08140e" stroke-width="1.3" opacity="0.7" />
+                <!-- 帳篷剪影主體 -->
+                <polygon points="78,22 22,132 134,132" fill="#07130d" />
+                <polygon points="78,22 134,132 192,126 125,26" fill="#040b08" />
+                <!-- 帳門透出的柔和暖光 -->
+                <polygon points="78,52 52,132 104,132" fill="url(#tentDoorWarmth)" />
+                <path d="M78,52 L60,132 L48,132 Z" fill="#050d09" opacity="0.85" />
+                <path d="M78,52 L96,132 L108,132 Z" fill="#050d09" opacity="0.85" />
+            </svg>
+        </div>
 
-        <svg class="forest-fore" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-            <defs>
-                <radialGradient id="campfireFloor" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
-                    <stop offset="55%" stop-color="#ea580c" stop-opacity="0.16" />
-                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
-                </radialGradient>
-            </defs>
+        <!-- 🔥 木柴營火與柔焦飄逸火光閃動（紮實嵌入 .land-base 頂緣） -->
+        <div class="campfire-container">
+            <div class="firelight-wash"></div>
+            <div class="firelight-core-glow"></div>
+            <svg class="campfire-flames-svg" viewBox="0 0 210 160" fill="none">
+                <defs>
+                    <linearGradient id="flameGrad1" x1="50%" y1="100%" x2="50%" y2="0%">
+                        <stop offset="0%" stop-color="#ea580c" stop-opacity="0.85" />
+                        <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="flameGrad2" x1="50%" y1="100%" x2="50%" y2="0%">
+                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
+                        <stop offset="70%" stop-color="#fde047" stop-opacity="0.4" />
+                        <stop offset="100%" stop-color="#fef9c3" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+                <!-- 柔焦動態火舌群 -->
+                <path class="flame-tongue-1" d="M105,146 C88,132 82,110 92,86 C97,74 103,60 105,46 C108,64 114,76 118,92 C125,114 119,134 105,146 Z" fill="url(#flameGrad1)" />
+                <path class="flame-tongue-2" d="M105,146 C94,134 91,116 98,96 C101,85 104,74 107,64 C110,78 114,90 116,106 C118,124 114,136 105,146 Z" fill="url(#flameGrad2)" />
+                <path class="flame-tongue-3" d="M105,146 C98,138 97,124 101,110 C103,102 105,94 106,86 C108,96 110,106 111,118 C112,130 110,140 105,146 Z" fill="#fef08a" opacity="0.72" />
 
-            <!-- 🔥 前景左側石圈營火 -->
-            <g>
-                <ellipse cx="268" cy="766" rx="145" ry="30" fill="url(#campfireFloor)" />
-                <!-- 營火炊煙 -->
-                <path class="smoke-curl-1" d="M268,682 Q256,660 272,640 Q284,622 264,598" stroke="#d6d3cd" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.28" />
-                <path class="smoke-curl-2" d="M274,686 Q286,664 268,644 Q254,624 276,602" stroke="#d6d3cd" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.22" />
-
-                <!-- 火焰三層 -->
-                <path class="flame-outer" d="M268 682 C286 704, 296 722, 291 740 C287 752, 278 756, 268 756 C258 756, 249 752, 245 740 C240 722, 250 704, 268 682 Z" fill="#ea580c" opacity="0.92" />
-                <path class="flame-mid" d="M268 698 C280 714, 286 726, 282 742 C279 750, 274 754, 268 754 C262 754, 257 750, 254 742 C250 726, 256 714, 268 698 Z" fill="#f59e0b" />
-                <path class="flame-inner" d="M268 716 C275 726, 278 735, 275 744 C273 750, 270.5 752, 268 752 C265.5 752, 263 750, 261 744 C258 735, 261 726, 268 716 Z" fill="#fef08a" />
-
-                <!-- 交叉木柴 -->
-                <rect x="236" y="747" width="64" height="9" rx="4.5" transform="rotate(14 268 752)" fill="#78350f" />
-                <rect x="236" y="747" width="64" height="9" rx="4.5" transform="rotate(-14 268 752)" fill="#92400e" />
-
-                <!-- 圍圈石塊 -->
-                <g fill="#57534e" stroke="#292524" stroke-width="1.2">
-                    <ellipse cx="235" cy="760" rx="9" ry="5.5" />
-                    <ellipse cx="250" cy="764" rx="10" ry="6" />
-                    <ellipse cx="268" cy="766" rx="10.5" ry="6" />
-                    <ellipse cx="286" cy="764" rx="10" ry="5.8" />
-                    <ellipse cx="301" cy="760" rx="9" ry="5.5" />
+                <!-- 貼地剪影木柴堆與不規則石塊 -->
+                <g fill="#060403">
+                    <path d="M68,148 L142,136 L145,144 L71,156 Z" />
+                    <path d="M69,137 L141,149 L139,157 L67,145 Z" />
+                    <polygon points="58,154 66,146 78,148 82,158 60,160" />
+                    <polygon points="84,158 92,148 116,149 124,159 86,160" />
+                    <polygon points="126,158 134,147 148,148 153,159 128,160" />
                 </g>
-            </g>
+            </svg>
+        </div>
 
-            <!-- 🌿 前景兩側老樹幹、樹冠與蕨類剪影 -->
-            <g fill="#060f0b">
-                <!-- 左側前景樹幹 -->
-                <path d="M-15,900 L-15,0 L62,0 C55,280 58,610 88,900 Z" />
-                <ellipse cx="52" cy="24" rx="145" ry="92" />
-                <ellipse cx="145" cy="6" rx="95" ry="58" />
-                <!-- 右側前景樹幹 -->
-                <path d="M1455,900 L1455,0 L1378,0 C1385,290 1382,610 1352,900 Z" />
-                <ellipse cx="1388" cy="28" rx="145" ry="92" />
-                <ellipse cx="1295" cy="8" rx="95" ry="56" />
+        <div class="mist-layer mist-front"></div>
 
-                <!-- 左下羽狀蕨類 -->
-                <g transform="translate(55, 815) rotate(-18)">
-                    <path d="M0,95 Q22,40 48,0" stroke="#0b1812" stroke-width="3" fill="none" />
-                    <ellipse cx="12" cy="72" rx="16" ry="4" transform="rotate(-25 12 72)" />
-                    <ellipse cx="22" cy="54" rx="18" ry="4" transform="rotate(-22 22 54)" />
-                    <ellipse cx="30" cy="36" rx="15" ry="3.5" transform="rotate(-18 30 36)" />
-                    <ellipse cx="38" cy="18" rx="11" ry="3" transform="rotate(-15 38 18)" />
-                </g>
-                <g transform="translate(95, 835) rotate(12)">
-                    <path d="M0,75 Q18,35 38,0" stroke="#0b1812" stroke-width="2.5" fill="none" />
-                    <ellipse cx="10" cy="56" rx="14" ry="3.5" transform="rotate(-20 10 56)" />
-                    <ellipse cx="19" cy="40" rx="15" ry="3.5" transform="rotate(-18 19 40)" />
-                    <ellipse cx="27" cy="24" rx="12" ry="3" transform="rotate(-14 27 24)" />
-                </g>
+        <!-- 飄升餘燼光點 -->
+        <div class="embers-container">
+            <div class="ember-dot" style="--x: 17%; --dur: 8.5s; --delay: 0s; --dx: 22px;"></div>
+            <div class="ember-dot" style="--x: 18.5%; --dur: 10s; --delay: 1.8s; --dx: -18px;"></div>
+            <div class="ember-dot" style="--x: 19.5%; --dur: 7.5s; --delay: 3.4s; --dx: 28px;"></div>
+            <div class="ember-dot" style="--x: 17.8%; --dur: 9.2s; --delay: 5s; --dx: -16px;"></div>
+            <div class="ember-dot" style="--x: 20.2%; --dur: 11s; --delay: 2.5s; --dx: 20px;"></div>
+            <div class="ember-dot" style="--x: 18.2%; --dur: 8s; --delay: 6.2s; --dx: -22px;"></div>
+        </div>
 
-                <!-- 右下羽狀蕨類 -->
-                <g transform="translate(1320, 810) rotate(18)">
-                    <path d="M48,95 Q26,40 0,0" stroke="#0b1812" stroke-width="3" fill="none" />
-                    <ellipse cx="36" cy="72" rx="16" ry="4" transform="rotate(25 36 72)" />
-                    <ellipse cx="26" cy="54" rx="18" ry="4" transform="rotate(22 26 54)" />
-                    <ellipse cx="18" cy="36" rx="15" ry="3.5" transform="rotate(18 18 36)" />
-                    <ellipse cx="10" cy="18" rx="11" ry="3" transform="rotate(15 10 18)" />
-                </g>
-            </g>
-        </svg>
-    </div>
+        <!-- 🍂 冬日森林落葉飄落 -->
+        <div class="leaves-container">
+            <svg class="leaf-drop" style="--x: 10%; --size: 16px; --dur: 14s; --delay: 0s; --sway: 45px; --op: 0.45;" viewBox="0 0 24 24">
+                <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#b45309" />
+            </svg>
+            <svg class="leaf-drop" style="--x: 24%; --size: 13px; --dur: 17s; --delay: 3.5s; --sway: -38px; --op: 0.35;" viewBox="0 0 24 24">
+                <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#4d7c0f" />
+            </svg>
+            <svg class="leaf-drop" style="--x: 42%; --size: 14px; --dur: 16s; --delay: 7s; --sway: 42px; --op: 0.3;" viewBox="0 0 24 24">
+                <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#92400e" />
+            </svg>
+            <svg class="leaf-drop" style="--x: 62%; --size: 15px; --dur: 18s; --delay: 2s; --sway: -40px; --op: 0.32;" viewBox="0 0 24 24">
+                <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#65a30d" />
+            </svg>
+            <svg class="leaf-drop" style="--x: 79%; --size: 17px; --dur: 13.5s; --delay: 1.5s; --sway: -46px; --op: 0.44;" viewBox="0 0 24 24">
+                <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#d97706" />
+            </svg>
+            <svg class="leaf-drop" style="--x: 90%; --size: 14px; --dur: 15s; --delay: 6s; --sway: -34px; --op: 0.42;" viewBox="0 0 24 24">
+                <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#4d7c0f" />
+            </svg>
+        </div>
 
-    <!-- 飄逸火光環境映照 -->
-    <div class="firelight-glow-main" aria-hidden="true"></div>
-    <div class="firelight-glow-tent" aria-hidden="true"></div>
+        <!-- 實心林地底座 -->
+        <div class="land-base"></div>
 
-    <!-- 營火餘燼粒子 -->
-    <div class="embers" aria-hidden="true">
-        <span class="ember" style="--x: 16%; --dur: 6.8s; --delay: 0s; --drift: 22px;"></span>
-        <span class="ember" style="--x: 18%; --dur: 7.5s; --delay: 1.4s; --drift: -18px;"></span>
-        <span class="ember" style="--x: 19.5%; --dur: 6.2s; --delay: 2.8s; --drift: 28px;"></span>
-        <span class="ember" style="--x: 20.5%; --dur: 8.1s; --delay: 0.7s; --drift: -24px;"></span>
-        <span class="ember" style="--x: 17.5%; --dur: 7.1s; --delay: 3.9s; --drift: 16px;"></span>
-        <span class="ember" style="--x: 21%; --dur: 8.6s; --delay: 5.1s; --drift: -15px;"></span>
-        <span class="ember" style="--x: 18.8%; --dur: 6.9s; --delay: 4.3s; --drift: 20px;"></span>
-    </div>
-
-    <!-- 🍂 樹葉飄落效果 -->
-    <div class="leaves-layer" aria-hidden="true">
-        <svg class="leaf-drop" style="--x: 8%; --size: 18px; --dur: 13s; --delay: 0s; --sway: 45px; --op: 0.52;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#d97706" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 20%; --size: 14px; --dur: 16s; --delay: 3.5s; --sway: -38px; --op: 0.42;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#65a30d" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 35%; --size: 16px; --dur: 14.5s; --delay: 7s; --sway: 50px; --op: 0.36;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#b45309" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 52%; --size: 15px; --dur: 17s; --delay: 2s; --sway: -44px; --op: 0.34;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#4d7c0f" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 68%; --size: 17px; --dur: 15s; --delay: 5.5s; --sway: 40px; --op: 0.4;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#92400e" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 82%; --size: 19px; --dur: 12.5s; --delay: 1.2s; --sway: -48px; --op: 0.5;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#d97706" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 91%; --size: 15px; --dur: 14s; --delay: 6.8s; --sway: -35px; --op: 0.48;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#65a30d" />
-        </svg>
-        <svg class="leaf-drop" style="--x: 13%; --size: 13px; --dur: 18s; --delay: 9s; --sway: 36px; --op: 0.38;" viewBox="0 0 24 24">
-            <path d="M19 3C11 3 5 9 5 17C5 19 6 20 6 20C6 20 7 21 9 21C17 21 21 14 19 3Z" fill="#84cc16" />
-        </svg>
+        <!-- 隨風擺動林下蕨類與草叢（由 JS 生成密集有機草叢並覆蓋地景接縫） -->
+        <div class="crops-container">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="crops-svg">
+                <g id="forest-grass-back" class="crop-back"></g>
+                <g id="forest-grass-middle" class="crop-middle"></g>
+                <g id="forest-grass-front" class="crop-front"></g>
+            </svg>
+        </div>
     </div>
 
     <div id="slides-container">
         <!-- 1. 封面頁 -->
         <div class="slide" style="transform: translateX(0%);">
             <div class="text-center">
-                <div class="w-40 h-2 bg-amber-400 mx-auto mb-10 rounded-full shadow-[0_0_20px_rgba(245,158,11,0.6)]"></div>
-                <h2 class="text-2xl text-amber-200/80 tracking-[0.55em] mb-6 font-bold">NTNU CAMPING CLUB</h2>
-                <h1 class="text-7xl md:text-[7.5rem] font-black mb-8 leading-tight tracking-tight drop-shadow-[0_6px_28px_rgba(0,0,0,0.6)]">冬季森林的露營</h1>
-                <p class="text-3xl font-light text-stone-200 tracking-widest">第二次露營・行前說明手冊</p>
+                <div class="w-40 h-2.5 bg-amber-400 mx-auto mb-12"></div>
+                <h2 class="text-3xl opacity-60 tracking-[0.6em] mb-8 font-bold">NTNU CAMPING CLUB</h2>
+                <h1 class="text-8xl md:text-[8rem] font-black mb-10 leading-tight">冬季森林的露營</h1>
+                <p class="text-4xl font-light opacity-80">第二次露營・行前說明手冊</p>
             </div>
         </div>
 
@@ -752,14 +701,14 @@
                     <div class="card-bg p-10 rounded-3xl">
                         <p class="text-amber-400 font-bold text-xl tracking-widest mb-6 uppercase">Timeline</p>
                         <p class="text-3xl font-black mb-4">2026/12/27 (日) 13:00</p>
-                        <div class="h-0.5 bg-amber-200/20 my-6"></div>
+                        <div class="h-1 bg-white/20 my-6"></div>
                         <p class="text-3xl font-black">2026/12/29 (二) 11:00</p>
                     </div>
                     <div class="card-bg p-10 rounded-3xl flex flex-col justify-between">
                         <div>
                             <p class="text-amber-400 font-bold text-xl tracking-widest mb-6 uppercase">Location</p>
                             <p class="text-3xl font-black mb-4">皇后鎮森林三峽露營區</p>
-                            <p class="text-xl text-stone-300">237 新北市三峽區竹崙路95巷1號</p>
+                            <p class="text-xl opacity-60">237 新北市三峽區竹崙路95巷1號</p>
                         </div>
                         <a href="https://maps.app.goo.gl/oNcgAxQffCSHPh1U7" target="_blank" rel="noopener noreferrer"
                             class="mt-6 inline-flex items-center gap-2 text-amber-300 hover:text-amber-200 font-bold text-lg transition-colors">
@@ -777,8 +726,8 @@
                 <h2 class="slide-title">活動費用</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="md:col-span-2 flex flex-col items-center justify-center py-14 px-8 card-bg text-center rounded-3xl">
-                        <p class="text-2xl text-stone-300 mb-4 font-bold">活動費用（之後多退少補）</p>
-                        <div class="flex items-baseline text-amber-300 drop-shadow-[0_0_25px_rgba(245,158,11,0.35)]">
+                        <p class="text-2xl opacity-60 mb-4 font-bold">活動費用（之後多退少補）</p>
+                        <div class="flex items-baseline text-amber-300">
                             <span class="text-5xl mr-3 font-bold">$</span>
                             <span class="text-[8.5rem] font-black leading-none">1,800</span>
                         </div>
@@ -788,10 +737,10 @@
                         <div class="flex items-baseline mb-4">
                             <span class="text-3xl mr-1 font-bold text-amber-300">+</span>
                             <span class="text-6xl font-black text-amber-300">100</span>
-                            <span class="text-xl ml-2 font-bold text-stone-300">元</span>
+                            <span class="text-xl ml-2 font-bold opacity-80">元</span>
                         </div>
                         <p class="text-lg font-bold mb-2">皇后鎮入園費</p>
-                        <p class="text-sm text-stone-300 leading-relaxed">僅能當天現場購票，<br>請大家來時自備付給園方！</p>
+                        <p class="text-sm opacity-70 leading-relaxed">僅能當天現場購票，<br>請大家來時自備付給園方！</p>
                     </div>
                 </div>
             </div>
@@ -811,10 +760,10 @@
                             </a>
                         </div>
                         <p class="text-2xl font-black mb-2">捷運藍線「頂埔站」轉乘藍45</p>
-                        <p class="text-base text-stone-300 leading-relaxed mb-3">
+                        <p class="text-base opacity-70 leading-relaxed mb-3">
                             至「皇后鎮農場站」下車步行約 5 分鐘（約 12:40 抵達，可先在園區逛逛）。
                         </p>
-                        <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-400/30 text-sm text-rose-200 font-bold">
+                        <div class="p-3 rounded-xl bg-red-500/15 border border-red-400/30 text-sm text-red-200 font-bold">
                             ⚠️ 藍45 班數極少！若沒搭到約 12:10 自頂埔站發車那班，下一班要等非常非常久！
                         </div>
 
@@ -871,7 +820,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="card-bg p-5 rounded-2xl text-base text-stone-200 font-bold space-y-1.5">
+                <div class="card-bg p-5 rounded-2xl text-base opacity-90 font-bold space-y-1.5">
                     <p>※ 「<span class="highlight-amber">＊</span>」表示非必要，視個人需求攜帶。</p>
                     <p>※ 真沒有 <span class="highlight-amber">睡袋</span> 可用被子或厚衣服代替（入冬務必記得保暖！）；枕頭可找東西替代，自己睡得著就行。</p>
                     <p>※ 歡迎帶 <span class="highlight-amber">桌遊</span> 來和大家一起分享一起玩～</p>
@@ -884,17 +833,17 @@
             <div class="content-box">
                 <h2 class="slide-title">注意事項</h2>
                 <div class="space-y-5 content-text">
-                    <div class="card-bg border-l-[12px] border-rose-500 p-7 rounded-2xl">
+                    <div class="card-bg border-l-[12px] border-red-500 p-7 rounded-2xl">
                         <p class="text-2xl font-black mb-1.5">🍱 第一天沒有準備午餐</p>
-                        <p class="text-stone-300 text-lg">建議大家吃完午餐，或是直接帶著午餐上山再享用！</p>
+                        <p class="opacity-70 text-lg">建議大家吃完午餐，或是直接帶著午餐上山再享用！</p>
                     </div>
                     <div class="card-bg border-l-[12px] border-amber-400 p-7 rounded-2xl">
                         <p class="text-2xl font-black mb-1.5">🚌 藍45 公車班次非常少</p>
-                        <p class="text-stone-300 text-lg">請務必準時於捷運頂埔站搭乘約 12:10 發車的班次，錯過將等候非常久。</p>
+                        <p class="opacity-70 text-lg">請務必準時於捷運頂埔站搭乘約 12:10 發車的班次，錯過將等候非常久。</p>
                     </div>
                     <div class="card-bg border-l-[12px] border-emerald-400 p-7 rounded-2xl">
                         <p class="text-2xl font-black mb-1.5">🧣 冬日低海拔保暖與防雨</p>
-                        <p class="text-stone-300 text-lg">入冬山區夜晚氣溫較低，請務必備妥保暖衣物、睡袋與雨具（一起祈禱別下雨！）。</p>
+                        <p class="opacity-70 text-lg">入冬山區夜晚氣溫較低，請務必備妥保暖衣物、睡袋與雨具（一起祈禱別下雨！）。</p>
                     </div>
                 </div>
             </div>
@@ -907,36 +856,36 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Day 1 -->
                     <div class="card-bg p-6 rounded-3xl flex flex-col">
-                        <div class="flex items-baseline justify-between border-b border-amber-200/15 pb-3 mb-4">
+                        <div class="flex items-baseline justify-between border-b border-white/15 pb-3 mb-4">
                             <h3 class="text-3xl font-black text-amber-400">Day 1</h3>
-                            <span class="text-base text-stone-300 font-bold">12/27 (日)</span>
+                            <span class="text-base opacity-60 font-bold">12/27 (日)</span>
                         </div>
                         <div class="space-y-2.5 text-lg flex-1">
                             <div class="flex justify-between"><span class="font-black text-amber-300">13:00～</span> <span>營位集合</span></div>
-                            <div class="flex justify-between"><span class="font-black">13:20～15:00</span> <span class="text-stone-200">搭帳篷</span></div>
+                            <div class="flex justify-between"><span class="font-black">13:20～15:00</span> <span class="opacity-85">搭帳篷</span></div>
                             <div class="flex justify-between text-amber-300 font-black"><span>15:00～17:00</span> <span>活動時間（園區探索）</span></div>
-                            <div class="flex justify-between"><span class="font-black">17:00～18:30</span> <span class="text-stone-200">準備與享用晚膳</span></div>
-                            <div class="flex justify-between"><span class="font-black">18:30～20:00</span> <span class="text-stone-200">晚間自由活動</span></div>
-                            <div class="flex justify-between"><span class="font-black">21:00～</span> <span class="text-stone-300">梳洗就寢</span></div>
+                            <div class="flex justify-between"><span class="font-black">17:00～18:30</span> <span class="opacity-85">準備與享用晚膳</span></div>
+                            <div class="flex justify-between"><span class="font-black">18:30～20:00</span> <span class="opacity-85">晚間自由活動</span></div>
+                            <div class="flex justify-between"><span class="font-black">21:00～</span> <span class="opacity-70">梳洗就寢</span></div>
                         </div>
                     </div>
 
                     <!-- Day 2 -->
                     <div class="card-bg p-6 rounded-3xl flex flex-col">
-                        <div class="flex items-baseline justify-between border-b border-amber-200/15 pb-3 mb-4">
+                        <div class="flex items-baseline justify-between border-b border-white/15 pb-3 mb-4">
                             <h3 class="text-3xl font-black text-amber-400">Day 2</h3>
-                            <span class="text-base text-stone-300 font-bold">12/28 (一)</span>
+                            <span class="text-base opacity-60 font-bold">12/28 (一)</span>
                         </div>
                         <div class="space-y-1.5 text-base">
-                            <div class="flex justify-between"><span class="font-black">08:30～</span> <span class="text-stone-200">起床</span></div>
-                            <div class="flex justify-between"><span class="font-black">08:30～10:00</span> <span class="text-stone-200">用早膳</span></div>
-                            <div class="flex justify-between"><span class="font-black">10:00～12:00</span> <span class="text-stone-200">晨光時間（晨讀、園區探索）</span></div>
-                            <div class="flex justify-between"><span class="font-black">12:00～13:30</span> <span class="text-stone-200">準備與享用午膳</span></div>
-                            <div class="flex justify-between"><span class="font-black">13:40～14:40</span> <span class="text-stone-200">高效小憩</span></div>
+                            <div class="flex justify-between"><span class="font-black">08:30～</span> <span class="opacity-85">起床</span></div>
+                            <div class="flex justify-between"><span class="font-black">08:30～10:00</span> <span class="opacity-85">用早膳</span></div>
+                            <div class="flex justify-between"><span class="font-black">10:00～12:00</span> <span class="opacity-85">晨光時間（晨讀、園區探索）</span></div>
+                            <div class="flex justify-between"><span class="font-black">12:00～13:30</span> <span class="opacity-85">準備與享用午膳</span></div>
+                            <div class="flex justify-between"><span class="font-black">13:40～14:40</span> <span class="opacity-85">高效小憩</span></div>
                             <div class="flex justify-between text-amber-300 font-black"><span>15:00～17:00</span> <span>醒腦團體活動</span></div>
-                            <div class="flex justify-between"><span class="font-black">17:00～19:00</span> <span class="text-stone-200">準備與享用晚膳</span></div>
+                            <div class="flex justify-between"><span class="font-black">17:00～19:00</span> <span class="opacity-85">準備與享用晚膳</span></div>
                             <div class="flex justify-between text-amber-300 font-black"><span>19:00～21:00</span> <span>晚間自由活動（撲克牌桌遊等）</span></div>
-                            <div class="flex justify-between"><span class="font-black">21:30～</span> <span class="text-stone-300">梳洗就寢</span></div>
+                            <div class="flex justify-between"><span class="font-black">21:30～</span> <span class="opacity-70">梳洗就寢</span></div>
                         </div>
                     </div>
                 </div>
@@ -948,20 +897,20 @@
             <div class="content-box">
                 <h2 class="slide-title" style="margin-bottom: 1.5rem;">行程安排 (Day 3)</h2>
                 <div class="card-bg p-8 rounded-3xl flex items-center gap-8">
-                    <div class="w-1/3 border-r-2 border-amber-200/15 pr-6">
+                    <div class="w-1/3 border-r-2 border-white/10 pr-6">
                         <h3 class="text-4xl font-black text-amber-400 mb-2">Day 3</h3>
-                        <p class="text-xl text-stone-300">12/29 (二)</p>
+                        <p class="text-xl opacity-60">12/29 (二)</p>
                     </div>
                     <div class="w-2/3 space-y-4 text-xl pr-2">
-                        <div class="flex justify-between"><span class="font-black">08:30～</span> <span class="text-stone-200">起床</span></div>
-                        <div class="flex justify-between"><span class="font-black">08:30～09:45</span> <span class="text-stone-200">享用早膳 + 收行李</span></div>
-                        <div class="flex justify-between"><span class="font-black">09:45～11:00</span> <span class="text-stone-200">場復收拾（再三確認無漏帶東西）</span></div>
+                        <div class="flex justify-between"><span class="font-black">08:30～</span> <span class="opacity-85">起床</span></div>
+                        <div class="flex justify-between"><span class="font-black">08:30～09:45</span> <span class="opacity-85">享用早膳 + 收行李</span></div>
+                        <div class="flex justify-between"><span class="font-black">09:45～11:00</span> <span class="opacity-85">場復收拾（再三確認無漏帶東西）</span></div>
                         <div class="pt-3 border-t border-white/10">
                             <div class="flex justify-between text-amber-300 font-black text-2xl">
                                 <span>～11:00 前</span>
                                 <span>愉快回家 🚌</span>
                             </div>
-                            <p class="text-base text-stone-300 mt-1 text-right">11:10 藍45 發車下山、到家記得在群組報平安噢～</p>
+                            <p class="text-base opacity-70 mt-1 text-right">11:10 藍45 發車下山、到家記得在群組報平安噢～</p>
                         </div>
                     </div>
                 </div>
@@ -971,56 +920,98 @@
         <!-- 10. 結尾頁 -->
         <div class="slide" style="transform: translateX(900%);">
             <div class="text-center w-full px-4">
-                <h1 class="text-[5.5rem] md:text-[7rem] font-black mb-4 leading-none text-amber-400 drop-shadow-[0_0_25px_rgba(245,158,11,0.3)]">Cozy Winter Camp</h1>
-                <p class="text-2xl md:text-3xl text-stone-300 italic mb-8">圍著暖光與笑聲，度過最溫馨的冬日森林露營</p>
+                <h1 class="text-[5.5rem] md:text-[7rem] font-black mb-4 leading-none text-amber-300">Cozy Winter Camp</h1>
+                <p class="text-2xl md:text-3xl opacity-60 italic mb-8">圍著暖光與笑聲，度過最溫馨的冬日森林露營</p>
 
-                <div class="mx-auto max-w-2xl cursor-pointer card-bg p-6 mb-8 rounded-3xl border-l-[8px] border-amber-400 hover:bg-amber-500/10 transition-all transform hover:scale-[1.02]"
+                <div class="mx-auto max-w-2xl cursor-pointer card-bg p-6 mb-8 rounded-3xl border-l-[8px] border-amber-400 hover:bg-white/10 transition-all transform hover:scale-105"
                     onclick="document.getElementById('wish-answer').classList.toggle('hidden'); document.getElementById('wish-hint').classList.toggle('hidden');">
                     <div class="flex items-center justify-center gap-3 mb-2">
                         <span class="text-3xl">☀️</span>
                         <p class="text-2xl font-bold">出發前大家一起默唸的咒語是什麼？</p>
                     </div>
-                    <p id="wish-hint" class="text-base text-amber-200/70 mt-2 font-bold animate-pulse">（點擊一起祈晴）</p>
-                    <div id="wish-answer" class="hidden mt-5 pt-5 border-t border-amber-200/20">
+                    <p id="wish-hint" class="text-base opacity-50 mt-2 font-bold animate-pulse">（點擊一起祈晴）</p>
+                    <div id="wish-answer" class="hidden mt-5 pt-5 border-t border-white/20">
                         <p class="text-3xl font-black text-amber-300 mb-2">「拜託別下雨啊！」🙏</p>
-                        <p class="text-lg text-stone-200">願冬日暖陽照進三峽山林，讓我們乾爽搭帳、開心玩桌遊！</p>
+                        <p class="text-lg opacity-90">願冬日暖陽照進三峽山林，讓我們乾爽搭帳、開心玩桌遊！</p>
                     </div>
                 </div>
 
                 <div class="card-bg inline-block px-12 py-6 rounded-3xl">
-                    <p class="text-xl mb-2 font-bold text-stone-200">有任何問題歡迎隨時詢問，下山到家後</p>
-                    <p class="text-amber-400 font-black text-3xl tracking-widest">記得在 Line 群組報平安噢！</p>
+                    <p class="text-xl mb-2 font-bold">有任何問題歡迎隨時詢問，下山到家後</p>
+                    <p class="text-amber-300 font-black text-3xl tracking-widest">記得在 Line 群組報平安噢！</p>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- 版本標記 -->
-    <div style="position: fixed; bottom: 10px; right: 12px; font-size: 0.75rem; opacity: 0.35; pointer-events: none; z-index: 100;">
+    <div style="position: fixed; bottom: 10px; right: 12px; font-size: 0.7rem; opacity: 0.25; pointer-events: none; z-index: 100;">
         20261227.1v
     </div>
 
     <button id="prev-slide" class="nav-button" aria-label="上一頁">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"
-            class="w-7 h-7">
+            class="w-8 h-8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
         </svg>
     </button>
     <button id="next-slide" class="nav-button" aria-label="下一頁">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"
-            class="w-7 h-7">
+            class="w-8 h-8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
         </svg>
     </button>
 
-    <div id="slide-counter">01 / 10</div>
-
     <script>
+        // 生成緊密覆蓋林地底座的三層森林草叢剪影（確保帳篷與營火紮實接地）
+        (function generateForestGrass() {
+            const svgNS = "http://www.w3.org/2000/svg";
+            const layers = [
+                { id: "forest-grass-back", count: 140, minH: 38, maxH: 84, baseW: 11 },
+                { id: "forest-grass-middle", count: 120, minH: 28, maxH: 68, baseW: 12 },
+                { id: "forest-grass-front", count: 100, minH: 20, maxH: 52, baseW: 13 }
+            ];
+            let seed = 42;
+            const rand = () => {
+                seed = (seed * 16807) % 2147483647;
+                return (seed - 1) / 2147483646;
+            };
+            layers.forEach(layer => {
+                const g = document.getElementById(layer.id);
+                if (!g) return;
+                let d = "M 0,120 ";
+                for (let i = 0; i <= layer.count; i++) {
+                    const x = (i / layer.count) * 1200 + (rand() - 0.5) * 6;
+                    const h = layer.minH + rand() * (layer.maxH - layer.minH);
+                    const lean = (rand() - 0.45) * 16;
+                    const tipY = 120 - h;
+                    const w = layer.baseW * (0.7 + rand() * 0.6);
+                    d += `L ${x.toFixed(1)},120 Q ${(x + lean * 0.45).toFixed(1)},${(120 - h * 0.55).toFixed(1)} ${(x + lean).toFixed(1)},${tipY.toFixed(1)} Q ${(x + w * 0.45 + lean * 0.35).toFixed(1)},${(120 - h * 0.5).toFixed(1)} ${(x + w).toFixed(1)},120 `;
+                }
+                d += "L 1200,120 Z";
+                const path = document.createElementNS(svgNS, "path");
+                path.setAttribute("d", d);
+                g.appendChild(path);
+            });
+        })();
+
         const slides = document.querySelectorAll('.slide');
         const prevBtn = document.getElementById('prev-slide');
         const nextBtn = document.getElementById('next-slide');
-        const counter = document.getElementById('slide-counter');
         let current = 0;
+
+        // 防抖機制，避免快速點擊、連續滾輪或 Ghost Click 造成跳頁
+        let lastTransitionTime = 0;
+        const transitionDelay = 350;
+
+        function canTransition() {
+            const now = Date.now();
+            if (now - lastTransitionTime < transitionDelay) {
+                return false;
+            }
+            lastTransitionTime = now;
+            return true;
+        }
 
         function update() {
             slides.forEach((s, i) => {
@@ -1028,20 +1019,46 @@
             });
             prevBtn.disabled = current === 0;
             nextBtn.disabled = current === slides.length - 1;
-            counter.innerText = `${(current + 1).toString().padStart(2, '0')} / ${(slides.length).toString().padStart(2, '0')}`;
+
+            // 背景動態景深虛化（第 0 頁清晰，內頁模糊）
+            const bgContainer = document.getElementById('bg-container');
+            if (bgContainer) {
+                if (current === 0) {
+                    bgContainer.classList.remove('bg-blurred');
+                } else {
+                    bgContainer.classList.add('bg-blurred');
+                }
+            }
         }
 
         window.goToSlide = function (index) {
+            if (!canTransition()) return;
             current = index;
             update();
         };
 
-        prevBtn.onclick = () => { if (current > 0) current--; update(); };
-        nextBtn.onclick = () => { if (current < slides.length - 1) current++; update(); };
+        const nextSlide = () => {
+            if (!canTransition()) return;
+            if (current < slides.length - 1) {
+                current++;
+                update();
+            }
+        };
+
+        const prevSlide = () => {
+            if (!canTransition()) return;
+            if (current > 0) {
+                current--;
+                update();
+            }
+        };
+
+        prevBtn.onclick = prevSlide;
+        nextBtn.onclick = nextSlide;
 
         document.onkeydown = (e) => {
-            if (e.key === 'ArrowLeft') prevBtn.click();
-            if (e.key === 'ArrowRight') nextBtn.click();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
         };
 
         // 支援滑鼠滾輪切換
@@ -1049,8 +1066,8 @@
         document.addEventListener('wheel', (e) => {
             clearTimeout(scrollTimeout);
             scrollTimeout = setTimeout(() => {
-                if (e.deltaY > 0) nextBtn.click();
-                else if (e.deltaY < 0) prevBtn.click();
+                if (e.deltaY > 0) nextSlide();
+                else if (e.deltaY < 0) prevSlide();
             }, 50);
         });
 
