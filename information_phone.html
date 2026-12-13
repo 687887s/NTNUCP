@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="version" content="2.0.0">
+    <meta name="version" content="2.0.1">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>冬季森林的露營 - 行前說明手冊</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,25 +15,46 @@
     <style>
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background: linear-gradient(155deg, #0b1512 0%, #13251f 52%, #1d352b 100%);
+            background: radial-gradient(ellipse at 50% 72%, #1d3428 0%, #11221b 48%, #08120e 100%);
             color: #f5efe6;
             overflow: hidden;
             margin: 0;
             touch-action: pan-y pinch-zoom;
         }
 
-        /* 🌲 低海拔冬日森林剪影 */
-        body::before {
-            content: '';
+        /* 🌲 身處森林中：適配窄螢幕的兩側林木與林地微霧 */
+        .forest-scene {
             position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .forest-edge {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: auto;
+            max-width: 26vw;
+            opacity: 0.65;
+        }
+
+        .forest-edge-left {
+            left: 0;
+        }
+
+        .forest-edge-right {
+            right: 0;
+        }
+
+        .forest-floor-mist {
+            position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 24vh;
-            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,200 L0,130 Q60,95 120,120 Q180,80 250,115 Q320,70 390,108 Q460,85 530,118 Q610,65 690,110 Q760,80 840,118 Q910,75 980,108 Q1060,82 1130,115 L1200,95 L1200,200 Z" fill="%230d1b16" fill-opacity="0.75"/><path d="M0,200 L0,155 L45,135 L80,158 L125,122 L165,152 L210,128 L255,158 L305,118 L345,152 L400,125 L450,158 L505,132 L560,160 L615,120 L665,152 L720,130 L775,158 L830,122 L885,155 L940,128 L995,156 L1050,124 L1110,154 L1160,132 L1200,150 L1200,200 Z" fill="%2307100d" fill-opacity="0.92"/></svg>');
-            background-size: 100% 100%;
-            z-index: -2;
-            pointer-events: none;
+            height: 22vh;
+            background: linear-gradient(to top, rgba(7, 16, 12, 0.82) 0%, rgba(16, 32, 25, 0.22) 55%, transparent 100%);
         }
 
         /* 🔥 營火暖光呼吸氛圍 */
@@ -256,6 +277,34 @@
 </head>
 
 <body>
+    <!-- 身處低海拔冬日森林中的樹林景深 -->
+    <div class="forest-scene" aria-hidden="true">
+        <svg class="forest-edge forest-edge-left" viewBox="0 0 240 900" preserveAspectRatio="xMinYMid slice">
+            <g fill="#0e1e18" opacity="0.72">
+                <path d="M90,900 L96,0 L120,0 L126,900 Z" />
+                <circle cx="105" cy="55" r="75" />
+            </g>
+            <g fill="#07100c" opacity="0.92">
+                <path d="M-10,900 L-10,0 L50,0 C46,270 48,570 62,900 Z" />
+                <ellipse cx="45" cy="35" rx="95" ry="68" />
+                <path d="M0,900 Q40,825 85,860 Q115,838 145,900 Z" />
+            </g>
+        </svg>
+
+        <svg class="forest-edge forest-edge-right" viewBox="0 0 240 900" preserveAspectRatio="xMaxYMid slice">
+            <g fill="#0e1e18" opacity="0.72">
+                <path d="M114,900 L120,0 L144,0 L150,900 Z" />
+                <circle cx="135" cy="65" r="75" />
+            </g>
+            <g fill="#07100c" opacity="0.92">
+                <path d="M250,900 L250,0 L190,0 C194,270 192,570 178,900 Z" />
+                <ellipse cx="195" cy="35" rx="95" ry="68" />
+                <path d="M240,900 Q198,828 155,862 Q125,840 95,900 Z" />
+            </g>
+        </svg>
+
+        <div class="forest-floor-mist"></div>
+    </div>
 
     <div id="slides-container">
         <!-- 1. 封面頁 -->
@@ -510,7 +559,7 @@
 
     <!-- 版本標記 -->
     <div style="position: fixed; bottom: 5px; right: 10px; font-size: 0.65rem; opacity: 0.3; pointer-events: none; z-index: 100;">
-        v2.0.0
+        v2.0.1
     </div>
 
     <!-- 導航 -->

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base target="_top">
-    <meta name="version" content="2.0.0">
+    <meta name="version" content="2.0.1">
     <title>冬季森林的露營 - NTNU CAMPING CLUB</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -13,156 +13,141 @@
         rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(to bottom, #0b1512 0%, #13251f 55%, #1c3329 100%);
+            background: radial-gradient(ellipse at 50% 65%, #1d3428 0%, #102019 50%, #07100c 100%);
             margin: 0;
             padding: 0;
             overflow: hidden;
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            color: #f5efe6;
         }
 
-        /* 🌲 低海拔冬日森林剪影（遠景與近景） */
-        body::before {
-            content: '';
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 28vh;
-            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,200 L0,130 Q60,95 120,120 Q180,80 250,115 Q320,70 390,108 Q460,85 530,118 Q610,65 690,110 Q760,80 840,118 Q910,75 980,108 Q1060,82 1130,115 L1200,95 L1200,200 Z" fill="%230d1b16" fill-opacity="0.75"/><path d="M0,200 L0,155 L45,135 L80,158 L125,122 L165,152 L210,128 L255,158 L305,118 L345,152 L400,125 L450,158 L505,132 L560,160 L615,120 L665,152 L720,130 L775,158 L830,122 L885,155 L940,128 L995,156 L1050,124 L1110,154 L1160,132 L1200,150 L1200,200 Z" fill="%2307100d" fill-opacity="0.92"/></svg>');
-            background-size: 100% 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* 🔥 營火暖光呼吸氛圍 */
-        body::after {
-            content: '';
-            position: fixed;
-            bottom: -10vh;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90vw;
-            height: 50vh;
-            background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.22) 0%, rgba(234, 88, 12, 0.08) 45%, transparent 72%);
-            animation: campfire-breath 4.5s ease-in-out infinite;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        @keyframes campfire-breath {
-            0%, 100% {
-                opacity: 0.75;
-                transform: translateX(-50%) scale(1);
-            }
-            50% {
-                opacity: 1;
-                transform: translateX(-50%) scale(1.06);
-            }
-        }
-
+        /* 🌲 身處森林中：左右樹幹與樹冠包覆層 */
         #loading-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
+            inset: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at 50% 65%, rgba(245, 158, 11, 0.12) 0%, rgba(11, 21, 18, 0.92) 65%, #070e0c 100%);
+            background: radial-gradient(ellipse at 50% 65%, #1d3428 0%, #102019 50%, #07100c 100%);
             z-index: 9999;
-            color: #f5efe6;
-            transition: opacity 0.5s ease-out;
+            transition: opacity 0.6s ease-out;
+            overflow: hidden;
         }
 
-        /* 雙環暖光旋轉器 */
-        .loader-wrapper {
-            position: relative;
-            width: 72px;
-            height: 72px;
-            margin-bottom: 32px;
-        }
-
-        .spinner-ring {
+        .forest-edge {
             position: absolute;
-            width: 100%;
+            top: 0;
             height: 100%;
+            width: auto;
+            max-width: 34vw;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .forest-edge-left {
+            left: 0;
+        }
+
+        .forest-edge-right {
+            right: 0;
+        }
+
+        /* 🔥 營火周圍暖光 */
+        .campfire-halo {
+            position: absolute;
+            width: 360px;
+            height: 360px;
             border-radius: 50%;
-            border: 3px solid transparent;
-            border-top-color: #f59e0b;
-            border-right-color: #f59e0b;
-            animation: spin 1.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-            box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(234, 88, 12, 0.08) 45%, transparent 72%);
+            animation: halo-breath 3.2s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
         }
 
-        .spinner-ring:nth-child(2) {
-            width: 70%;
-            height: 70%;
-            top: 15%;
-            left: 15%;
-            border-top-color: #fde68a;
-            border-right-color: transparent;
-            border-left-color: #fde68a;
-            animation: spin-reverse 1.2s ease-in-out infinite;
-            box-shadow: 0 0 15px rgba(253, 230, 138, 0.35);
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
+        @keyframes halo-breath {
+            0%, 100% {
+                transform: scale(0.95);
+                opacity: 0.78;
             }
-            100% {
-                transform: rotate(360deg);
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
             }
         }
 
-        @keyframes spin-reverse {
-            0% {
-                transform: rotate(360deg);
-            }
-            100% {
-                transform: rotate(0deg);
-            }
+        .loader-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 🔥 溫馨營火動畫 */
+        .campfire-svg {
+            width: 84px;
+            height: 84px;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.45));
+        }
+
+        .flame-outer {
+            transform-origin: 50px 72px;
+            animation: flicker-outer 1.6s ease-in-out infinite;
+        }
+
+        .flame-mid {
+            transform-origin: 50px 72px;
+            animation: flicker-mid 1.25s ease-in-out infinite;
+        }
+
+        .flame-inner {
+            transform-origin: 50px 72px;
+            animation: flicker-inner 1s ease-in-out infinite;
+        }
+
+        @keyframes flicker-outer {
+            0%, 100% { transform: scaleY(1) skewX(0deg); }
+            35% { transform: scaleY(1.07) skewX(-2deg); }
+            70% { transform: scaleY(0.96) skewX(2deg); }
+        }
+
+        @keyframes flicker-mid {
+            0%, 100% { transform: scaleY(1) skewX(0deg); }
+            45% { transform: scaleY(0.93) skewX(2.5deg); }
+            80% { transform: scaleY(1.08) skewX(-2deg); }
+        }
+
+        @keyframes flicker-inner {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.06, 1.12); opacity: 1; }
         }
 
         .title {
-            font-size: 1.4rem;
-            letter-spacing: 0.4em;
-            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: 0.38em;
+            font-weight: 700;
             margin-bottom: 10px;
-            background: linear-gradient(to right, #f5efe6, #fde68a, #f59e0b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse-text 3s ease-in-out infinite;
+            color: #fde68a;
+            text-shadow: 0 2px 16px rgba(245, 158, 11, 0.35);
         }
 
         .subtitle {
             font-size: 0.95rem;
             color: #d6d3cd;
-            opacity: 0.8;
-            letter-spacing: 0.25em;
-            animation: fade-up 1s ease-out;
-        }
-
-        @keyframes pulse-text {
-            0%, 100% {
-                opacity: 0.85;
-                filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0));
-            }
-            50% {
-                opacity: 1;
-                filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.45));
-            }
+            letter-spacing: 0.28em;
+            opacity: 0.85;
+            animation: fade-up 0.9s ease-out;
         }
 
         @keyframes fade-up {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(8px);
             }
             to {
-                opacity: 0.8;
+                opacity: 0.85;
                 transform: translateY(0);
             }
         }
@@ -171,19 +156,71 @@
 
 <body>
     <div id="loading-screen">
-        <div class="loader-wrapper">
-            <div class="spinner-ring"></div>
-            <div class="spinner-ring"></div>
+        <!-- 左側森林樹幹與樹冠 -->
+        <svg class="forest-edge forest-edge-left" viewBox="0 0 320 900" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+            <!-- 中景林木 -->
+            <g fill="#0e1e18" opacity="0.72">
+                <path d="M125,900 L132,0 L160,0 L168,900 Z" />
+                <path d="M210,900 L215,120 L232,120 L238,900 Z" opacity="0.55" />
+                <circle cx="145" cy="60" r="95" />
+                <circle cx="220" cy="110" r="85" opacity="0.6" />
+                <circle cx="95" cy="160" r="80" />
+            </g>
+            <!-- 前景樹幹與枝葉 -->
+            <g fill="#07100c" opacity="0.92">
+                <path d="M-10,900 L-10,0 L74,0 C68,260 72,560 92,900 Z" />
+                <path d="M62,210 Q135,175 190,120 Q150,185 68,245 Z" />
+                <ellipse cx="60" cy="40" rx="135" ry="95" />
+                <ellipse cx="145" cy="20" rx="105" ry="70" />
+                <path d="M0,900 Q55,815 115,855 Q155,830 195,900 Z" />
+            </g>
+        </svg>
+
+        <!-- 右側森林樹幹與樹冠 -->
+        <svg class="forest-edge forest-edge-right" viewBox="0 0 320 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <!-- 中景林木 -->
+            <g fill="#0e1e18" opacity="0.72">
+                <path d="M152,900 L160,0 L188,0 L195,900 Z" />
+                <path d="M82,900 L88,100 L106,100 L112,900 Z" opacity="0.55" />
+                <circle cx="175" cy="70" r="95" />
+                <circle cx="98" cy="120" r="80" opacity="0.6" />
+                <circle cx="230" cy="175" r="85" />
+            </g>
+            <!-- 前景樹幹與枝葉 -->
+            <g fill="#07100c" opacity="0.92">
+                <path d="M330,900 L330,0 L246,0 C252,270 248,570 228,900 Z" />
+                <path d="M258,250 Q190,210 135,155 Q175,220 252,285 Z" />
+                <ellipse cx="260" cy="45" rx="135" ry="95" />
+                <ellipse cx="170" cy="20" rx="105" ry="68" />
+                <path d="M320,900 Q260,820 205,858 Q165,835 125,900 Z" />
+            </g>
+        </svg>
+
+        <div class="campfire-halo"></div>
+
+        <div class="loader-content">
+            <!-- 營火 SVG -->
+            <svg class="campfire-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- 外焰 -->
+                <path class="flame-outer" d="M50 16 C64 34, 74 48, 70 64 C67 74, 59 78, 50 78 C41 78, 33 74, 30 64 C26 48, 36 34, 50 16 Z" fill="#ea580c" opacity="0.9" />
+                <!-- 中焰 -->
+                <path class="flame-mid" d="M50 28 C60 42, 66 53, 62 65 C60 72, 55 76, 50 76 C45 76, 40 72, 38 65 C34 53, 40 42, 50 28 Z" fill="#f59e0b" />
+                <!-- 內焰 -->
+                <path class="flame-inner" d="M50 44 C55 53, 58 60, 56 68 C55 72, 52.5 74, 50 74 C47.5 74, 45 72, 44 68 C42 60, 45 53, 50 44 Z" fill="#fef08a" />
+                <!-- 交叉木柴 -->
+                <rect x="22" y="74" width="56" height="8" rx="4" transform="rotate(14 50 78)" fill="#78350f" />
+                <rect x="22" y="74" width="56" height="8" rx="4" transform="rotate(-14 50 78)" fill="#92400e" />
+            </svg>
+            <div class="title">NTNU CAMPING CLUB</div>
+            <div class="subtitle">冬季森林的露營</div>
         </div>
-        <div class="title">NTNU CAMPING CLUB</div>
-        <div class="subtitle">冬季森林的露營</div>
     </div>
 
     <iframe id="content-frame" style="width: 100%; height: 100vh; border: none; display: none;"></iframe>
 
     <script>
         window.onload = function () {
-            const VERSION = '2.0.0';
+            const VERSION = '2.0.1';
             // 1. 判斷裝置
             var mode = (window.innerWidth > 1000) ? 'pc' : 'mobile';
             console.log("偵測到模式:", mode, "版本:", VERSION);
@@ -202,7 +239,7 @@
                 loadingScreen.style.opacity = '0';
                 setTimeout(function () {
                     loadingScreen.style.display = 'none';
-                }, 500);
+                }, 600);
             };
         };
     </script>
