@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="version" content="20261227.1v">
+    <meta name="version" content="20261227.2v">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>冬季森林的露營 - 行前說明手冊</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,22 +15,21 @@
     <style>
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background: radial-gradient(ellipse at 50% 60%, #173126 0%, #0d1f18 55%, #060f0b 100%);
+            background: linear-gradient(to bottom, #26383b 0%, #172a24 44%, #0c1813 100%);
             color: #f5efe6;
             overflow: hidden;
             margin: 0;
             touch-action: pan-y pinch-zoom;
-            transition: background 0.9s ease;
+            transition: background 1s ease;
         }
 
         body.fire-out {
-            background: radial-gradient(ellipse at 50% 60%, #0c1922 0%, #061017 58%, #020609 100%);
+            background: linear-gradient(to bottom, #132029 0%, #0b161d 48%, #04090d 100%);
         }
 
-        /* 🌲 森林營地舞台 */
         .forest-stage {
             position: fixed;
-            inset: -12px;
+            inset: -8px;
             pointer-events: none;
             z-index: 1;
             overflow: hidden;
@@ -41,11 +40,11 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            transition: filter 0.8s ease;
+            transition: filter 0.9s ease;
         }
 
         body.fire-out .stage-layer {
-            filter: brightness(0.55) saturate(0.75);
+            filter: brightness(0.56) saturate(0.75);
         }
 
         .campsite-ambient-glow {
@@ -55,11 +54,11 @@
             transform: translateX(-50%);
             width: 110vw;
             height: 36vh;
-            background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.24) 0%, rgba(234, 88, 12, 0.08) 45%, transparent 72%);
-            animation: campfire-breath 4.5s ease-in-out infinite;
+            background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.25) 0%, rgba(234, 88, 12, 0.08) 46%, transparent 72%);
+            animation: campfire-breath 4.8s ease-in-out infinite;
             z-index: 2;
             pointer-events: none;
-            transition: opacity 0.7s ease;
+            transition: opacity 0.8s ease;
         }
 
         body.fire-out .campsite-ambient-glow {
@@ -68,94 +67,26 @@
 
         @keyframes campfire-breath {
             0%, 100% { opacity: 0.78; transform: translateX(-50%) scale(1); }
-            50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
         }
 
         .bulb-glass { fill: #fde68a; }
-        .bulb-halo { fill: rgba(251, 191, 36, 0.34); }
+        .bulb-halo { fill: rgba(251, 191, 36, 0.36); }
 
-        #tent-mascot-wrap {
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform-box: fill-box;
-            transform-origin: bottom center;
+        .kettle-steam {
+            animation: steam-rise 3.4s ease-in-out infinite;
         }
+        .kettle-steam:nth-child(2) { animation-delay: 1.5s; }
 
-        #tent-mascot-wrap.is-near {
-            transform: translateY(-5px) scale(1.04);
-        }
-
-        #tent-mascot-wrap.is-near .arm-right {
-            animation: arm-wave 0.32s ease-in-out infinite alternate;
-            transform-origin: 94px 78px;
-        }
-
-        @keyframes arm-wave {
-            from { transform: rotate(-6deg); }
-            to { transform: rotate(22deg); }
-        }
-
-        #tent-mascot-wrap.is-cold {
-            animation: mascot-shiver 0.16s linear infinite;
-        }
-
-        @keyframes mascot-shiver {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-1.5px); }
-            75% { transform: translateX(1.5px); }
-        }
-
-        #tent-mascot-wrap .mouth-cold { display: none; }
-        #tent-mascot-wrap.is-cold .mouth-happy { display: none; }
-        #tent-mascot-wrap.is-cold .mouth-cold { display: block; }
-        #tent-mascot-wrap.is-cold .arm-left {
-            transform: rotate(-42deg);
-            transform-origin: 36px 78px;
-        }
-        #tent-mascot-wrap.is-cold .arm-right {
-            transform: rotate(42deg);
-            transform-origin: 94px 78px;
-            animation: none;
-        }
-
-        .mascot-bubble {
-            position: fixed;
-            z-index: 48;
-            min-width: 160px;
-            max-width: 220px;
-            background: rgba(248, 243, 234, 0.96);
-            color: #231c16;
-            padding: 7px 11px;
-            border-radius: 12px;
-            border: 2px solid #ea9846;
-            font-size: 0.76rem;
-            font-weight: 800;
-            line-height: 1.4;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-            opacity: 0;
-            transform: translate(-50%, 8px) scale(0.92);
-            pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        .mascot-bubble.show {
-            opacity: 1;
-            transform: translate(-50%, 0) scale(1);
-        }
-
-        .mascot-bubble::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 8px 6px 0 6px;
-            border-style: solid;
-            border-color: #ea9846 transparent transparent transparent;
+        @keyframes steam-rise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            35% { opacity: 0.45; }
+            100% { transform: translateY(-20px) translateX(3px) scale(1.2); opacity: 0; }
         }
 
         .flame-outer {
             transform-origin: 45px 76px;
-            animation: flicker-outer 1.3s ease-in-out infinite;
+            animation: flicker-outer 1.35s ease-in-out infinite;
         }
 
         .flame-mid {
@@ -170,36 +101,36 @@
 
         @keyframes flicker-outer {
             0%, 100% { transform: scaleY(1) skewX(0deg); }
-            35% { transform: scaleY(1.08) skewX(-2deg); }
+            35% { transform: scaleY(1.07) skewX(-2deg); }
             70% { transform: scaleY(0.95) skewX(2deg); }
         }
 
         @keyframes flicker-mid {
             0%, 100% { transform: scaleY(1) skewX(0deg); }
-            45% { transform: scaleY(0.92) skewX(3deg); }
-            80% { transform: scaleY(1.09) skewX(-2deg); }
+            45% { transform: scaleY(0.93) skewX(2.5deg); }
+            80% { transform: scaleY(1.08) skewX(-2deg); }
         }
 
         @keyframes flicker-inner {
             0%, 100% { transform: scale(1); opacity: 0.92; }
-            50% { transform: scale(1.06, 1.12); opacity: 1; }
+            50% { transform: scale(1.05, 1.11); opacity: 1; }
         }
 
-        #flame-pivot { transition: opacity 0.35s ease; }
+        #flame-pivot { transition: opacity 0.4s ease; }
         body.fire-out #flame-pivot { opacity: 0; }
         #ember-bed { transition: fill 0.6s ease, opacity 0.6s ease; }
-        body.fire-out #ember-bed { fill: #7c2d12; opacity: 0.65; }
+        body.fire-out #ember-bed { fill: #7c2d12; opacity: 0.58; }
 
-        .smoke-group { opacity: 0; transition: opacity 0.5s ease; }
+        .smoke-group { opacity: 0; transition: opacity 0.55s ease; }
         body.fire-out .smoke-group { opacity: 1; }
 
-        .smoke-wisp { animation: smoke-rise 2.5s ease-out infinite; }
-        .smoke-wisp:nth-child(2) { animation-delay: 0.85s; }
-        .smoke-wisp:nth-child(3) { animation-delay: 1.7s; }
+        .smoke-wisp { animation: smoke-rise 2.6s ease-out infinite; }
+        .smoke-wisp:nth-child(2) { animation-delay: 0.9s; }
+        .smoke-wisp:nth-child(3) { animation-delay: 1.8s; }
 
         @keyframes smoke-rise {
             0% { transform: translateY(0) translateX(0) scale(0.75); opacity: 0; }
-            25% { opacity: 0.65; }
+            25% { opacity: 0.6; }
             100% { transform: translateY(-42px) translateX(8px) scale(1.4); opacity: 0; }
         }
 
@@ -232,7 +163,11 @@
         }
 
         .slide.cover-slide {
-            padding-bottom: 24vh;
+            padding-bottom: 30vh;
+        }
+
+        .cover-title-box {
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 1px 6px rgba(0, 0, 0, 0.65);
         }
 
         .content-box,
@@ -251,7 +186,8 @@
             border-left: 8px solid #f59e0b;
             padding-left: 0.85rem;
             letter-spacing: -0.02em;
-            transition: border-color 0.7s ease;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.8s ease;
         }
 
         body.fire-out .slide-title {
@@ -271,10 +207,10 @@
             position: fixed;
             z-index: 50;
             bottom: 1rem;
-            background-color: rgba(245, 239, 230, 0.14);
+            background-color: rgba(14, 24, 20, 0.58);
             backdrop-filter: blur(15px);
             color: #f5efe6;
-            border: 2px solid rgba(251, 191, 36, 0.32);
+            border: 2px solid rgba(251, 191, 36, 0.35);
             border-radius: 50%;
             width: 2.9rem;
             height: 2.9rem;
@@ -290,10 +226,7 @@
             transform: scale(0.88);
         }
 
-        .nav-button:disabled {
-            opacity: 0;
-            pointer-events: none;
-        }
+        .nav-button:disabled { opacity: 0; pointer-events: none; }
 
         #prev-slide { left: 0.85rem; }
         #next-slide { right: 0.85rem; }
@@ -306,26 +239,27 @@
             transform: translateX(-50%);
             font-size: 0.82rem;
             line-height: 1;
-            color: rgba(245, 239, 230, 0.68);
+            color: rgba(245, 239, 230, 0.78);
             font-weight: 800;
             letter-spacing: 0.25rem;
             pointer-events: none;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
         }
 
         .card-bg {
-            background-color: rgba(12, 26, 20, 0.72);
-            border: 1px solid rgba(251, 191, 36, 0.24);
+            background-color: rgba(11, 22, 18, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.25);
             border-radius: 1.25rem;
             padding: 0.9rem;
             width: 100%;
             box-sizing: border-box;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(245, 158, 11, 0.05);
-            backdrop-filter: blur(12px);
-            transition: border-color 0.7s ease, background-color 0.7s ease;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(245, 158, 11, 0.05);
+            backdrop-filter: blur(14px);
+            transition: border-color 0.8s ease, background-color 0.8s ease;
         }
 
         body.fire-out .card-bg {
-            background-color: rgba(8, 19, 26, 0.74);
+            background-color: rgba(8, 17, 24, 0.8);
             border-color: rgba(125, 211, 252, 0.22);
         }
 
@@ -392,122 +326,116 @@
 <body>
     <div class="campsite-ambient-glow" aria-hidden="true"></div>
 
-    <!-- 🌲 從森林外望向營地的直式舞台 -->
+    <!-- 🌲 直式天幕森林空營地舞台 -->
     <div class="forest-stage" aria-hidden="true">
+        <!-- 遠景深林 -->
         <svg class="stage-layer" id="layer-far" viewBox="0 0 430 880" preserveAspectRatio="xMidYMid slice">
             <defs>
-                <g id="pine-tree">
-                    <rect x="-7" y="135" width="14" height="230" fill="currentColor" />
-                    <polygon points="0,0 -40,66 -15,66 -55,126 -20,126 -72,195 72,195 20,126 55,126 15,66 40,66" fill="currentColor" />
-                </g>
+                <linearGradient id="dusk-mist-m" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#354a4f" stop-opacity="0.45" />
+                    <stop offset="55%" stop-color="#1c3128" stop-opacity="0.25" />
+                    <stop offset="100%" stop-color="#0d1a14" stop-opacity="0.7" />
+                </linearGradient>
             </defs>
-            <g color="#11261d" opacity="0.72">
-                <use href="#pine-tree" transform="translate(80,455) scale(1.0)" />
-                <use href="#pine-tree" transform="translate(215,480) scale(0.85)" />
-                <use href="#pine-tree" transform="translate(350,450) scale(1.02)" />
+            <rect width="430" height="880" fill="url(#dusk-mist-m)" />
+            <g fill="#1a2c24" opacity="0.68">
+                <rect x="65" y="0" width="14" height="720" />
+                <rect x="135" y="0" width="10" height="720" />
+                <rect x="215" y="0" width="11" height="720" />
+                <rect x="290" y="0" width="10" height="720" />
+                <rect x="355" y="0" width="15" height="720" />
             </g>
         </svg>
 
+        <!-- 中景空營地 -->
         <svg class="stage-layer" id="layer-mid" viewBox="0 0 430 880" preserveAspectRatio="xMidYMid slice">
             <defs>
-                <radialGradient id="fire-ground-grad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34" />
-                    <stop offset="65%" stop-color="#ea580c" stop-opacity="0.08" />
-                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+                <radialGradient id="earth-fire-light-m" cx="50%" cy="62%" r="50%">
+                    <stop offset="0%" stop-color="#8a5a32" stop-opacity="0.95" />
+                    <stop offset="50%" stop-color="#453626" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#17231a" stop-opacity="0.98" />
+                </radialGradient>
+                <linearGradient id="tarp-under-m" x1="50%" y1="100%" x2="50%" y2="0%">
+                    <stop offset="0%" stop-color="#ebd2a4" />
+                    <stop offset="100%" stop-color="#896c48" />
+                </linearGradient>
+                <linearGradient id="tent-shell-m" x1="20%" y1="0%" x2="80%" y2="100%">
+                    <stop offset="0%" stop-color="#e7cfa3" />
+                    <stop offset="100%" stop-color="#a88b5e" />
+                </linearGradient>
+                <radialGradient id="tent-inner-m" cx="50%" cy="65%" r="55%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="55%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#5a3216" />
                 </radialGradient>
             </defs>
 
-            <!-- 營地兩側樹木 -->
-            <g color="#0b1a14">
-                <use href="#pine-tree" transform="translate(42,360) scale(1.42)" />
-                <use href="#pine-tree" transform="translate(388,355) scale(1.45)" />
+            <!-- 地面 -->
+            <path d="M0,880 L0,680 Q215,650 430,680 L430,880 Z" fill="#18251c" />
+            <ellipse cx="215" cy="775" rx="200" ry="90" fill="url(#earth-fire-light-m)" />
+
+            <!-- 左側木柴堆、空折疊椅與冒熱氣茶壺小桌 -->
+            <g transform="translate(34, 718) scale(0.75)">
+                <!-- 木柴 -->
+                <g stroke="#211912" stroke-width="2">
+                    <path d="M6,62 L62,52 L74,64 L18,74 Z" fill="#6b4428" />
+                    <ellipse cx="12" cy="68" rx="7" ry="5" fill="#c49a6c" />
+                    <path d="M14,50 L70,40 L80,52 L24,62 Z" fill="#7c5131" />
+                    <ellipse cx="20" cy="56" rx="7" ry="5" fill="#d1a97a" />
+                </g>
+                <!-- 折疊椅 -->
+                <g transform="translate(56, -24)">
+                    <line x1="14" y1="54" x2="54" y2="94" stroke="#29211a" stroke-width="3.5" stroke-linecap="round" />
+                    <line x1="54" y1="54" x2="14" y2="94" stroke="#29211a" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M12,14 Q34,8 56,14 L54,48 Q34,44 14,48 Z" fill="#a87c4f" stroke="#231a12" stroke-width="2" />
+                    <path d="M10,54 Q34,48 60,54 L52,64 Q34,60 16,64 Z" fill="#8f653e" stroke="#231a12" stroke-width="2" />
+                </g>
+                <!-- 小桌與茶壺 -->
+                <g transform="translate(122, 16)">
+                    <line x1="10" y1="16" x2="48" y2="50" stroke="#2b2118" stroke-width="2.8" stroke-linecap="round" />
+                    <line x1="48" y1="16" x2="10" y2="50" stroke="#2b2118" stroke-width="2.8" stroke-linecap="round" />
+                    <polygon points="2,12 58,12 52,18 8,18" fill="#a97d50" stroke="#231a12" stroke-width="2" />
+                    <path class="kettle-steam" d="M24,-4 Q21,-12 25,-18" fill="none" stroke="#f5efe6" stroke-width="1.8" stroke-linecap="round" opacity="0.4" />
+                    <path class="kettle-steam" d="M31,-2 Q35,-10 30,-16" fill="none" stroke="#f5efe6" stroke-width="1.6" stroke-linecap="round" opacity="0.35" />
+                    <path d="M18,12 L16,2 Q26,-2 36,2 L34,12 Z" fill="#b4b9bc" stroke="#231a12" stroke-width="1.6" />
+                </g>
             </g>
 
-            <!-- 💡 懸掛在樹之間的露營燈串 -->
+            <!-- 右側發光圓頂帳篷 & 復古營燈 -->
+            <g transform="translate(268, 678) scale(0.68)">
+                <ellipse cx="115" cy="148" rx="95" ry="18" fill="rgba(0,0,0,0.45)" />
+                <path d="M25,142 Q60,30 125,22 Q195,30 225,142 Q125,158 25,142 Z" fill="url(#tent-shell-m)" stroke="#231a12" stroke-width="2.6" />
+                <path d="M68,144 Q82,76 112,68 Q142,76 146,144 Q107,150 68,144 Z" fill="url(#tent-inner-m)" stroke="#231a12" stroke-width="2.2" />
+                <path d="M112,68 Q80,96 56,142 L68,144 Q85,96 112,68 Z" fill="#ebd6ad" stroke="#231a12" stroke-width="2" />
+                <path d="M112,68 Q144,98 156,144 L146,144 Q134,98 112,68 Z" fill="#d9be8c" stroke="#231a12" stroke-width="2" />
+                <!-- 營燈 -->
+                <g transform="translate(12, 114)">
+                    <ellipse cx="14" cy="34" rx="18" ry="5" fill="rgba(251,191,36,0.28)" />
+                    <rect x="5" y="12" width="18" height="18" rx="3" fill="#fde68a" stroke="#231a12" stroke-width="2" />
+                    <circle cx="14" cy="21" r="4.5" fill="#f59e0b" />
+                </g>
+            </g>
+
+            <!-- 上方天幕與繩索 -->
+            <g>
+                <line x1="25" y1="88" x2="88" y2="145" stroke="#2a2016" stroke-width="2" />
+                <line x1="405" y1="95" x2="342" y2="148" stroke="#2a2016" stroke-width="2" />
+                <polygon points="88,145 215,92 342,148 215,195" fill="url(#tarp-under-m)" stroke="#241a11" stroke-width="2.2" opacity="0.9" />
+            </g>
+
+            <!-- 💡 沿天幕懸掛的 5 顆正圓燈泡 -->
             <g id="tree-string-lights">
-                <path d="M42,455 Q215,525 388,450" fill="none" stroke="#1b2621" stroke-width="2.2" />
-                <g class="string-bulb" transform="translate(105, 479)">
-                    <g class="bulb-pivot">
-                        <circle class="bulb-halo" cx="0" cy="11" r="14" />
-                        <rect x="-2.6" y="0" width="5.2" height="4" rx="1" fill="#292524" />
-                        <circle class="bulb-glass" cx="0" cy="10" r="5" />
-                    </g>
-                </g>
-                <g class="string-bulb" transform="translate(160, 488)">
-                    <g class="bulb-pivot">
-                        <circle class="bulb-halo" cx="0" cy="11" r="14" />
-                        <rect x="-2.6" y="0" width="5.2" height="4" rx="1" fill="#292524" />
-                        <circle class="bulb-glass" cx="0" cy="10" r="5" />
-                    </g>
-                </g>
-                <g class="string-bulb" transform="translate(215, 491)">
-                    <g class="bulb-pivot">
-                        <circle class="bulb-halo" cx="0" cy="11" r="14" />
-                        <rect x="-2.6" y="0" width="5.2" height="4" rx="1" fill="#292524" />
-                        <circle class="bulb-glass" cx="0" cy="10" r="5" />
-                    </g>
-                </g>
-                <g class="string-bulb" transform="translate(270, 487)">
-                    <g class="bulb-pivot">
-                        <circle class="bulb-halo" cx="0" cy="11" r="14" />
-                        <rect x="-2.6" y="0" width="5.2" height="4" rx="1" fill="#292524" />
-                        <circle class="bulb-glass" cx="0" cy="10" r="5" />
-                    </g>
-                </g>
-                <g class="string-bulb" transform="translate(325, 476)">
-                    <g class="bulb-pivot">
-                        <circle class="bulb-halo" cx="0" cy="11" r="14" />
-                        <rect x="-2.6" y="0" width="5.2" height="4" rx="1" fill="#292524" />
-                        <circle class="bulb-glass" cx="0" cy="10" r="5" />
-                    </g>
-                </g>
+                <path d="M28,112 Q215,210 402,115" fill="none" stroke="#241a11" stroke-width="2.2" />
+                <g class="string-bulb" transform="translate(92, 146)"><g class="bulb-pivot"><circle class="bulb-halo" cx="0" cy="10" r="14" /><rect x="-2.4" y="0" width="4.8" height="4" rx="1" fill="#292524" /><circle class="bulb-glass" cx="0" cy="9.5" r="4.8" /></g></g>
+                <g class="string-bulb" transform="translate(152, 162)"><g class="bulb-pivot"><circle class="bulb-halo" cx="0" cy="10" r="14" /><rect x="-2.4" y="0" width="4.8" height="4" rx="1" fill="#292524" /><circle class="bulb-glass" cx="0" cy="9.5" r="4.8" /></g></g>
+                <g class="string-bulb" transform="translate(215, 168)"><g class="bulb-pivot"><circle class="bulb-halo" cx="0" cy="10" r="14" /><rect x="-2.4" y="0" width="4.8" height="4" rx="1" fill="#292524" /><circle class="bulb-glass" cx="0" cy="9.5" r="4.8" /></g></g>
+                <g class="string-bulb" transform="translate(278, 163)"><g class="bulb-pivot"><circle class="bulb-halo" cx="0" cy="10" r="14" /><rect x="-2.4" y="0" width="4.8" height="4" rx="1" fill="#292524" /><circle class="bulb-glass" cx="0" cy="9.5" r="4.8" /></g></g>
+                <g class="string-bulb" transform="translate(338, 147)"><g class="bulb-pivot"><circle class="bulb-halo" cx="0" cy="10" r="14" /><rect x="-2.4" y="0" width="4.8" height="4" rx="1" fill="#292524" /><circle class="bulb-glass" cx="0" cy="9.5" r="4.8" /></g></g>
             </g>
 
-            <!-- 林間空地與火光照映 -->
-            <path d="M0,880 L0,730 Q215,700 430,730 L430,880 Z" fill="#091610" />
-            <ellipse cx="265" cy="810" rx="150" ry="44" fill="url(#fire-ground-grad)" />
-
-            <!-- ⛺ 放大版極簡呆萌帳篷吉祥物 -->
-            <g id="tent-mascot-wrap" transform="translate(92, 695) scale(1.02)">
-                <ellipse cx="65" cy="128" rx="38" ry="8" fill="rgba(0,0,0,0.45)" />
-                <line x1="65" y1="10" x2="65" y2="26" stroke="#231c16" stroke-width="3" stroke-linecap="round" />
-                <polygon points="65,11 82,16 65,21" fill="#ea9846" stroke="#231c16" stroke-width="2.4" stroke-linejoin="round" />
-                <path d="M51,104 L51,124 Q51,128 44,128" stroke="#231c16" stroke-width="4" stroke-linecap="round" fill="none" />
-                <path d="M79,104 L79,124 Q79,128 86,128" stroke="#231c16" stroke-width="4" stroke-linecap="round" fill="none" />
-                <g class="arm-left">
-                    <path d="M36,78 Q22,72 20,58" stroke="#231c16" stroke-width="3.6" stroke-linecap="round" fill="none" />
-                    <circle cx="19" cy="56" r="4" fill="#231c16" />
-                </g>
-                <g class="arm-right">
-                    <path d="M94,78 Q108,70 110,55" stroke="#231c16" stroke-width="3.6" stroke-linecap="round" fill="none" />
-                    <circle cx="110" cy="53" r="4" fill="#231c16" />
-                </g>
-                <path d="M65,26 Q68,26 70,30 L108,97 Q111,103 104,103 L26,103 Q19,103 22,97 L60,30 Q62,26 65,26 Z" fill="#ea9846" stroke="#231c16" stroke-width="3.4" stroke-linejoin="round" />
-                <path d="M65,26 L53,46 L77,46 Z" fill="#4c7356" stroke="#231c16" stroke-width="2.8" stroke-linejoin="round" />
-                <path d="M25,94 L105,94 L108,101 Q109,103 104,103 L26,103 Q21,103 22,101 Z" fill="#4c7356" stroke="#231c16" stroke-width="2.8" stroke-linejoin="round" />
-                <ellipse cx="45" cy="72" rx="5.4" ry="2.9" fill="#e06d53" opacity="0.72" />
-                <ellipse cx="85" cy="72" rx="5.4" ry="2.9" fill="#e06d53" opacity="0.72" />
-                <g id="eye-left">
-                    <circle cx="53" cy="63" r="6" fill="#fffdf8" stroke="#231c16" stroke-width="2" />
-                    <g class="pupil-left">
-                        <circle cx="53" cy="63" r="3.1" fill="#231c16" />
-                        <circle cx="54.2" cy="61.8" r="1.1" fill="#ffffff" />
-                    </g>
-                </g>
-                <g id="eye-right">
-                    <circle cx="77" cy="63" r="6" fill="#fffdf8" stroke="#231c16" stroke-width="2" />
-                    <g class="pupil-right">
-                        <circle cx="77" cy="63" r="3.1" fill="#231c16" />
-                        <circle cx="78.2" cy="61.8" r="1.1" fill="#ffffff" />
-                    </g>
-                </g>
-                <path class="mouth-happy" d="M59,74 Q65,80 71,74" stroke="#231c16" stroke-width="2.8" stroke-linecap="round" fill="none" />
-                <path class="mouth-cold" d="M58,76 Q61.5,73 65,76 Q68.5,79 72,75" stroke="#231c16" stroke-width="2.6" stroke-linecap="round" fill="none" />
-            </g>
-
-            <!-- 🔥 放大版石塊營火坑 -->
-            <g id="campfire-pit" transform="translate(225, 725) scale(1.15)">
-                <ellipse cx="45" cy="83" rx="44" ry="11" fill="rgba(0,0,0,0.5)" />
+            <!-- 🔥 中央下方石塊營火坑 -->
+            <g id="campfire-pit" transform="translate(172, 725) scale(0.95)">
+                <ellipse cx="45" cy="83" rx="44" ry="11" fill="rgba(0,0,0,0.48)" />
                 <g class="smoke-group">
                     <path class="smoke-wisp" d="M42,60 Q35,45 43,32 Q50,20 42,6" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.6" />
                     <path class="smoke-wisp" d="M49,62 Q56,47 48,34 Q41,22 50,8" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.5" />
@@ -515,48 +443,47 @@
                 </g>
                 <g id="campfire-sparks-svg"></g>
                 <g id="flame-pivot">
-                    <path class="flame-outer" d="M45 12 C60 30, 70 46, 65 64 C62 74, 54 78, 45 78 C36 78, 28 74, 25 64 C20 46, 30 30, 45 12 Z" fill="#ea580c" opacity="0.92" />
-                    <path class="flame-mid" d="M45 26 C55 40, 61 52, 57 65 C55 72, 50 76, 45 76 C40 76, 35 72, 33 65 C29 52, 35 40, 45 26 Z" fill="#f59e0b" />
+                    <path class="flame-outer" d="M45 10 C61 29, 71 46, 66 64 C63 74, 54 78, 45 78 C36 78, 27 74, 24 64 C19 46, 29 29, 45 10 Z" fill="#ea580c" opacity="0.93" />
+                    <path class="flame-mid" d="M45 25 C56 39, 61 52, 57 65 C55 72, 50 76, 45 76 C40 76, 35 72, 33 65 C29 52, 34 39, 45 25 Z" fill="#f59e0b" />
                     <path class="flame-inner" d="M45 43 C51 53, 53 60, 51 68 C50 72, 47.5 74, 45 74 C42.5 74, 40 72, 39 68 C37 60, 39 53, 45 43 Z" fill="#fef08a" />
                 </g>
                 <ellipse id="ember-bed" cx="45" cy="77" rx="22" ry="6" fill="#ea580c" opacity="0.88" />
-                <rect x="16" y="73" width="58" height="8" rx="4" transform="rotate(13 45 77)" fill="#78350f" stroke="#231c16" stroke-width="1.8" />
-                <rect x="16" y="73" width="58" height="8" rx="4" transform="rotate(-13 45 77)" fill="#92400e" stroke="#231c16" stroke-width="1.8" />
-                <g fill="#57534e" stroke="#292524" stroke-width="1.6">
-                    <ellipse cx="14" cy="80" rx="8" ry="5" />
-                    <ellipse cx="28" cy="85" rx="9" ry="5.2" fill="#78716c" />
-                    <ellipse cx="45" cy="87" rx="9.5" ry="5.5" />
-                    <ellipse cx="62" cy="85" rx="9" ry="5.2" fill="#78716c" />
-                    <ellipse cx="76" cy="80" rx="8" ry="5" />
+                <rect x="16" y="73" width="58" height="8" rx="4" transform="rotate(14 45 77)" fill="#78350f" stroke="#231c16" stroke-width="1.8" />
+                <rect x="16" y="73" width="58" height="8" rx="4" transform="rotate(-14 45 77)" fill="#92400e" stroke="#231c16" stroke-width="1.8" />
+                <g stroke="#211912" stroke-width="1.8">
+                    <ellipse cx="14" cy="78" rx="8" ry="5" fill="#6b6862" />
+                    <ellipse cx="27" cy="84" rx="9" ry="5.2" fill="#848078" />
+                    <ellipse cx="45" cy="87" rx="9.5" ry="5.5" fill="#736f68" />
+                    <ellipse cx="63" cy="84" rx="9" ry="5.2" fill="#848078" />
+                    <ellipse cx="76" cy="78" rx="8" ry="5" fill="#6b6862" />
                 </g>
             </g>
         </svg>
 
-        <!-- 前景外圍框景樹幹 -->
+        <!-- 前景左右框景樹幹 -->
         <svg class="stage-layer" id="layer-fore" viewBox="0 0 430 880" preserveAspectRatio="xMidYMid slice">
-            <g fill="#050c09">
-                <path d="M-10,880 L-10,0 L24,0 C20,280 22,580 34,880 Z" />
-                <path d="M440,880 L440,0 L406,0 C410,280 408,580 396,880 Z" />
-            </g>
+            <path d="M-8,880 L-4,0 L34,0 C30,290 32,590 46,880 Z" fill="#2b1c12" stroke="#18100a" stroke-width="2.5" />
+            <path d="M438,880 L434,0 L396,0 C400,290 398,590 384,880 Z" fill="#2b1c12" stroke="#18100a" stroke-width="2.5" />
+            <path d="M0,0 L86,0 Q52,44 0,48 Z" fill="#193324" />
+            <path d="M430,0 L344,0 Q378,44 430,48 Z" fill="#193324" />
         </svg>
     </div>
 
-    <div class="mascot-bubble" id="mascot-bubble">哈囉！靠近營火暖暖身子吧 🔥</div>
     <div id="slide-counter">01 / 11</div>
 
     <div id="slides-container">
         <!-- 1. 封面頁 -->
         <div class="slide cover-slide" style="transform: translateX(0%);">
-            <div class="text-center px-4 interactive-block">
-                <div class="w-24 h-1.5 bg-amber-400 mx-auto mb-6 rounded-full shadow-[0_0_16px_rgba(245,158,11,0.6)]"></div>
-                <h2 class="text-sm text-amber-200/75 tracking-[0.45em] mb-4 font-bold">NTNU CAMPING CLUB</h2>
+            <div class="text-center px-4 interactive-block cover-title-box">
+                <div class="w-24 h-1.5 bg-amber-400 mx-auto mb-5 rounded-full shadow-[0_0_16px_rgba(245,158,11,0.65)]"></div>
+                <h2 class="text-sm text-amber-200 tracking-[0.45em] mb-3 font-bold">NTNU CAMPING CLUB</h2>
                 <h1 class="text-5xl font-black mb-4 leading-tight">冬季森林的露營</h1>
-                <p class="text-xl font-light text-stone-300 tracking-wider">第二次露營・行前說明手冊</p>
-                <div class="mt-10 flex flex-col items-center opacity-70">
+                <p class="text-xl font-light text-stone-200 tracking-wider">第二次露營・行前說明手冊</p>
+                <div class="mt-8 flex flex-col items-center opacity-75">
                     <div class="w-16 h-8 border-2 border-amber-200/70 rounded-full flex items-center justify-center">
                         <div class="w-3.5 h-3.5 bg-amber-300 rounded-full animate-swipe-dot"></div>
                     </div>
-                    <p class="mt-2.5 text-xs tracking-[0.3em] font-bold text-amber-100">左右滑動</p>
+                    <p class="mt-2 text-xs tracking-[0.3em] font-bold text-amber-100">左右滑動</p>
                 </div>
             </div>
         </div>
@@ -796,8 +723,8 @@
     </div>
 
     <!-- 版本標記 -->
-    <div style="position: fixed; bottom: 4px; right: 10px; font-size: 0.6rem; opacity: 0.38; pointer-events: none; z-index: 100;">
-        20261227.1v
+    <div style="position: fixed; bottom: 4px; right: 10px; font-size: 0.6rem; opacity: 0.42; pointer-events: none; z-index: 100;">
+        20261227.2v
     </div>
 
     <!-- 導航 -->
@@ -821,20 +748,6 @@
         const counter = document.getElementById('slide-counter');
         let current = 0;
 
-        const slideContextQuotes = [
-            '滑動手指掃過營火或燈串試試看 ✨',
-            '想看哪一頁直接點目錄喔！',
-            '12/27 13:00 在三峽皇后鎮森林集合 🌲',
-            '費用 1,800 多退少補，現場另備 100 元入園費！',
-            '12:10 頂埔站發車的藍45 別錯過 🚌',
-            '入冬晚上偏冷，睡袋跟保暖衣物要帶夠 🧣',
-            '第一天沒午餐，記得吃飽或帶著上山 🍱',
-            '營位集合搭帳，一起認識大家吧 ⛺',
-            '第二天晚上有桌遊時間 🎲',
-            '第三天 11:10 藍45 下山，到家報平安！',
-            '一起集氣：拜託別下雨啊 🙏'
-        ];
-
         function update() {
             slides.forEach((s, i) => {
                 s.style.transform = `translateX(${(i - current) * 100}%)`;
@@ -856,14 +769,8 @@
         nextBtn.onclick = nextSlide;
 
         // ============================================================
-        // 🌲 指標與觸控物理互動（支援滑鼠預覽 + 手機觸控不衝突翻頁）
+        // 🌲 沉穩低靈敏度觸控與指標物理互動（無角色純空營地）
         // ============================================================
-        const tentWrap = document.getElementById('tent-mascot-wrap');
-        const mascotBubble = document.getElementById('mascot-bubble');
-        const eyeLeft = document.getElementById('eye-left');
-        const eyeRight = document.getElementById('eye-right');
-        const pupilLeft = document.querySelector('.pupil-left');
-        const pupilRight = document.querySelector('.pupil-right');
         const campfirePit = document.getElementById('campfire-pit');
         const flamePivot = document.getElementById('flame-pivot');
         const sparksGroup = document.getElementById('campfire-sparks-svg');
@@ -874,7 +781,7 @@
             halo: el.querySelector('.bulb-halo'),
             angle: 0,
             vel: 0,
-            glow: 0.34
+            glow: 0.36
         }));
 
         let lastX = window.innerWidth / 2;
@@ -885,20 +792,19 @@
         let blowEnergy = 0;
         let frictionHeat = 0;
         let sparkCooldown = 0;
-        let bubbleHideTimer = null;
 
         function spawnSvgSpark(x, y, vx, vy, color = '#fde047') {
             const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             c.setAttribute('cx', x.toFixed(1));
             c.setAttribute('cy', y.toFixed(1));
-            c.setAttribute('r', (1.4 + Math.random() * 1.4).toFixed(1));
+            c.setAttribute('r', (1.3 + Math.random() * 1.2).toFixed(1));
             c.setAttribute('fill', color);
             sparksGroup.appendChild(c);
             let life = 0;
             const maxLife = 30 + Math.random() * 16;
             function step() {
                 life++;
-                x += vx + (Math.random() - 0.5) * 0.6;
+                x += vx + (Math.random() - 0.5) * 0.45;
                 y += vy;
                 vy *= 0.98;
                 c.setAttribute('cx', x.toFixed(1));
@@ -910,29 +816,6 @@
             requestAnimationFrame(step);
         }
 
-        function movePupil(eyeEl, pupilEl, px, py) {
-            const rect = eyeEl.getBoundingClientRect();
-            const ex = rect.left + rect.width / 2;
-            const ey = rect.top + rect.height / 2;
-            const dx = px - ex;
-            const dy = py - ey;
-            const angle = Math.atan2(dy, dx);
-            const dist = Math.min(2.6, Math.hypot(dx, dy) / 32);
-            pupilEl.setAttribute('transform', `translate(${(Math.cos(angle) * dist).toFixed(2)}, ${(Math.sin(angle) * dist).toFixed(2)})`);
-        }
-
-        function showBubble(msg) {
-            const rect = tentWrap.getBoundingClientRect();
-            mascotBubble.style.left = `${Math.max(105, Math.min(window.innerWidth - 105, rect.left + rect.width / 2))}px`;
-            mascotBubble.style.bottom = `${window.innerHeight - rect.top + 10}px`;
-            mascotBubble.textContent = msg;
-            mascotBubble.classList.add('show');
-        }
-
-        function hideBubble() {
-            mascotBubble.classList.remove('show');
-        }
-
         function handlePointer(px, py) {
             const vx = px - lastX;
             const vy = py - lastY;
@@ -940,83 +823,56 @@
             lastX = px;
             lastY = py;
 
-            movePupil(eyeLeft, pupilLeft, px, py);
-            movePupil(eyeRight, pupilRight, px, py);
-
-            const mRect = tentWrap.getBoundingClientRect();
-            const mx = mRect.left + mRect.width / 2;
-            const my = mRect.top + mRect.height / 2;
-            if (Math.hypot(px - mx, py - my) < 95) {
-                tentWrap.classList.add('is-near');
-                clearTimeout(bubbleHideTimer);
-                showBubble(isFireOut ? '好冷啊…在木柴上來回摩擦生火啦 🥶' : slideContextQuotes[current]);
-                bubbleHideTimer = setTimeout(() => {
-                    tentWrap.classList.remove('is-near');
-                    if (!isFireOut) hideBubble();
-                }, 2600);
-            }
-
-            bulbs.forEach((b, idx) => {
+            bulbs.forEach(b => {
                 const br = b.el.getBoundingClientRect();
                 const bx = br.left + br.width / 2;
                 const by = br.top + br.height / 2;
-                if (Math.hypot(px - bx, py - by) < 38 && speed > 1.5) {
-                    const impulse = Math.max(-15, Math.min(15, vx * 0.55));
+                if (Math.hypot(px - bx, py - by) < 22 && speed > 4) {
+                    const impulse = Math.max(-8, Math.min(8, vx * 0.25));
                     b.vel += impulse;
-                    b.glow = 0.85;
-                    if (bulbs[idx - 1]) bulbs[idx - 1].vel += impulse * 0.25;
-                    if (bulbs[idx + 1]) bulbs[idx + 1].vel += impulse * 0.25;
+                    b.glow = 0.72;
                 }
             });
 
             const fRect = campfirePit.getBoundingClientRect();
             const fx = fRect.left + fRect.width / 2;
-            const fy = fRect.top + fRect.height * 0.52;
+            const fy = fRect.top + fRect.height * 0.5;
             const fDist = Math.hypot(px - fx, py - fy);
 
-            if (!isFireOut && fDist < 95) {
-                if (speed > 11) {
+            if (!isFireOut && fDist < 55) {
+                if (speed > 24) {
                     const dir = vx >= 0 ? 1 : -1;
-                    flameLean = Math.max(-42, Math.min(42, flameLean + vx * 0.65));
-                    blowEnergy = Math.min(110, blowEnergy + speed * 0.9);
+                    flameLean = Math.max(-38, Math.min(38, flameLean + vx * 0.35));
+                    blowEnergy = Math.min(110, blowEnergy + (speed - 20) * 0.48);
                     if (sparkCooldown <= 0) {
-                        spawnSvgSpark(45, 52, dir * (1.4 + Math.random()), -1.4 - Math.random());
-                        sparkCooldown = 3;
+                        spawnSvgSpark(45, 52, dir * (1.2 + Math.random()), -1.3 - Math.random());
+                        sparkCooldown = 4;
                     }
                     if (blowEnergy >= 100) {
                         isFireOut = true;
                         blowEnergy = 0;
                         frictionHeat = 0;
                         document.body.classList.add('fire-out');
-                        tentWrap.classList.add('is-cold');
-                        showBubble('好冷啊！！在木柴上來回摩擦生火啦 🥶');
                     }
-                } else if (speed > 1.2) {
-                    flameScale = 1.16;
-                    if (sparkCooldown <= 0) {
-                        spawnSvgSpark(45 + (Math.random() * 14 - 7), 56, (Math.random() - 0.5) * 0.8, -1.6 - Math.random());
-                        sparkCooldown = 6;
-                    }
+                } else if (speed > 2) {
+                    flameLean = Math.max(-14, Math.min(14, flameLean + vx * 0.2));
+                    flameScale = 1.07;
                 }
-            } else if (isFireOut && fDist < 90 && speed > 4) {
-                frictionHeat = Math.min(100, frictionHeat + speed * 0.65);
+            } else if (isFireOut && fDist < 55 && speed > 10) {
+                frictionHeat = Math.min(100, frictionHeat + (speed - 8) * 0.6);
                 if (sparkCooldown <= 0) {
-                    spawnSvgSpark(45 + (Math.random() * 20 - 10), 72, (Math.random() - 0.5) * 2, -1.7 - Math.random() * 1.4, '#fb923c');
-                    sparkCooldown = 2;
+                    spawnSvgSpark(45 + (Math.random() * 18 - 9), 72, (Math.random() - 0.5) * 1.8, -1.6 - Math.random() * 1.2, '#fb923c');
+                    sparkCooldown = 3;
                 }
                 if (frictionHeat >= 100) {
                     isFireOut = false;
                     frictionHeat = 0;
                     blowEnergy = 0;
                     document.body.classList.remove('fire-out');
-                    tentWrap.classList.remove('is-cold');
-                    flameScale = 1.3;
-                    for (let i = 0; i < 10; i++) {
-                        spawnSvgSpark(45 + (Math.random() * 16 - 8), 64, (Math.random() - 0.5) * 2.2, -2.0 - Math.random() * 1.8);
+                    flameScale = 1.22;
+                    for (let i = 0; i < 9; i++) {
+                        spawnSvgSpark(45 + (Math.random() * 16 - 8), 64, (Math.random() - 0.5) * 2.0, -1.9 - Math.random() * 1.6);
                     }
-                    showBubble('呼～暖活起來了！🔥');
-                    clearTimeout(bubbleHideTimer);
-                    bubbleHideTimer = setTimeout(hideBubble, 2800);
                 }
             }
         }
@@ -1033,8 +889,7 @@
             touchStartX = tx;
             lastX = tx;
             lastY = ty;
-            // 若觸控落在下方營地造景區，優先進行營火／角色互動而不觸發換頁
-            touchInCampsite = ty > window.innerHeight * 0.74;
+            touchInCampsite = ty > window.innerHeight * 0.78;
             handlePointer(tx, ty);
         }, { passive: true });
 
@@ -1053,22 +908,22 @@
         function tick() {
             if (sparkCooldown > 0) sparkCooldown--;
             bulbs.forEach(b => {
-                b.vel += -0.16 * b.angle;
-                b.vel *= 0.89;
+                b.vel += -0.22 * b.angle;
+                b.vel *= 0.86;
                 b.angle += b.vel;
-                b.glow += (0.34 - b.glow) * 0.06;
-                if (Math.abs(b.angle) > 0.05 || Math.abs(b.vel) > 0.05) {
+                b.glow += (0.36 - b.glow) * 0.05;
+                if (Math.abs(b.angle) > 0.04 || Math.abs(b.vel) > 0.04) {
                     b.pivot.setAttribute('transform', `rotate(${b.angle.toFixed(2)})`);
                 }
                 b.halo.style.opacity = b.glow.toFixed(2);
             });
 
-            flameLean *= 0.88;
-            flameScale += (1 - flameScale) * 0.08;
-            blowEnergy = Math.max(0, blowEnergy - 0.6);
-            frictionHeat = Math.max(0, frictionHeat - 0.35);
+            flameLean *= 0.86;
+            flameScale += (1 - flameScale) * 0.06;
+            blowEnergy = Math.max(0, blowEnergy - 1.2);
+            frictionHeat = Math.max(0, frictionHeat - 0.45);
 
-            const shrinkByWind = Math.max(0.45, 1 - blowEnergy / 150);
+            const shrinkByWind = Math.max(0.55, 1 - blowEnergy / 180);
             const finalScale = flameScale * shrinkByWind;
             flamePivot.setAttribute(
                 'transform',
