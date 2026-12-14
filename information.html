@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <base target="_top">
-    <meta name="version" content="20261227.2v">
+    <meta name="version" content="20261227.3v">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>冬季森林的露營 - 行前說明手冊</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -368,11 +368,119 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 2.5rem 3rem;
+            padding: 4.5rem 3rem 3.5rem 3rem;
             box-sizing: border-box;
             background: transparent;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
             line-height: 1.6;
+        }
+
+        /* 🧭 頂部膠囊分頁導覽列 */
+        #top-nav {
+            position: fixed;
+            top: 1.4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.45rem;
+            border-radius: 9999px;
+            background-color: rgba(8, 18, 14, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        #top-nav.nav-hidden {
+            opacity: 0;
+            transform: translate(-50%, -12px);
+            pointer-events: none;
+        }
+
+        .nav-pill {
+            padding: 0.42rem 0.95rem;
+            border-radius: 9999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: rgba(239, 238, 225, 0.72);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pill:hover {
+            color: #efeee1;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-pill.active {
+            color: #fde68a;
+            background-color: rgba(245, 158, 11, 0.24);
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);
+        }
+
+        /* 🗓️ 行程 Day 子分頁與時間軸 */
+        .day-tab {
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .day-tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(4px);
+        }
+
+        .day-tab.active {
+            background-color: rgba(245, 158, 11, 0.18);
+            border-color: rgba(251, 191, 36, 0.6);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.14);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 1.75rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.45rem;
+            top: 0.55rem;
+            bottom: 0.55rem;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.55) 0%, rgba(239, 238, 225, 0.18) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.48rem 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -1.58rem;
+            top: 0.92rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #64748b;
+            border: 2px solid #0d1d16;
+        }
+
+        .timeline-dot.highlight {
+            background-color: #fbbf24;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
         }
 
         /* 標題樣式 (琥珀金左邊框、粗體) */
@@ -667,6 +775,18 @@
         </div>
     </div>
 
+    <!-- 頂部膠囊分頁導覽列 -->
+    <nav id="top-nav" class="nav-hidden" aria-label="章節導覽">
+        <button class="nav-pill active" onclick="goToSlide(0)">封面</button>
+        <button class="nav-pill" onclick="goToSlide(1)">資訊</button>
+        <button class="nav-pill" onclick="goToSlide(2)">費用</button>
+        <button class="nav-pill" onclick="goToSlide(3)">交通</button>
+        <button class="nav-pill" onclick="goToSlide(4)">裝備</button>
+        <button class="nav-pill" onclick="goToSlide(5)">提醒</button>
+        <button class="nav-pill" onclick="goToSlide(6)">行程</button>
+        <button class="nav-pill" onclick="goToSlide(7)">結尾</button>
+    </nav>
+
     <div id="slides-container">
         <!-- 1. 封面頁 -->
         <div class="slide" style="transform: translateX(0%);">
@@ -674,27 +794,16 @@
                 <div class="w-40 h-2.5 bg-amber-400 mx-auto mb-12"></div>
                 <h2 class="text-3xl opacity-60 tracking-[0.6em] mb-8 font-bold">NTNU CAMPING CLUB</h2>
                 <h1 class="text-8xl md:text-[8rem] font-black mb-10 leading-tight">冬季森林的露營</h1>
-                <p class="text-4xl font-light opacity-80">第二次露營・行前說明手冊</p>
+                <p class="text-4xl font-light opacity-80 mb-12">第二次露營・行前說明手冊</p>
+                <button onclick="goToSlide(1)"
+                    class="px-8 py-3 rounded-full card-bg text-amber-300 font-bold text-lg tracking-widest hover:bg-amber-500/20 hover:border-amber-400/50 transition-all cursor-pointer">
+                    開始瀏覽 →
+                </button>
             </div>
         </div>
 
-        <!-- 2. 活動目錄 -->
+        <!-- 2. 基本資訊 -->
         <div class="slide" style="transform: translateX(100%);">
-            <div class="content-box">
-                <h2 class="slide-title">活動目錄</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 content-text">
-                    <div class="toc-item p-6 rounded-2xl card-bg" onclick="goToSlide(2)">01 基本資訊</div>
-                    <div class="toc-item p-6 rounded-2xl card-bg" onclick="goToSlide(3)">02 活動費用</div>
-                    <div class="toc-item p-6 rounded-2xl card-bg" onclick="goToSlide(4)">03 集合與交通</div>
-                    <div class="toc-item p-6 rounded-2xl card-bg" onclick="goToSlide(5)">04 準備物品</div>
-                    <div class="toc-item p-6 rounded-2xl card-bg" onclick="goToSlide(6)">05 注意事項</div>
-                    <div class="toc-item p-6 rounded-2xl card-bg" onclick="goToSlide(7)">06 行程安排</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. 基本資訊 -->
-        <div class="slide" style="transform: translateX(200%);">
             <div class="content-box">
                 <h2 class="slide-title">基本資訊</h2>
                 <div class="grid grid-cols-2 gap-8 content-text">
@@ -720,8 +829,8 @@
             </div>
         </div>
 
-        <!-- 4. 活動費用 -->
-        <div class="slide" style="transform: translateX(300%);">
+        <!-- 3. 活動費用 -->
+        <div class="slide" style="transform: translateX(200%);">
             <div class="content-box">
                 <h2 class="slide-title">活動費用</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -746,8 +855,8 @@
             </div>
         </div>
 
-        <!-- 5. 集合與交通 -->
-        <div class="slide" style="transform: translateX(400%);">
+        <!-- 4. 集合與交通 -->
+        <div class="slide" style="transform: translateX(300%);">
             <div class="content-box">
                 <h2 class="slide-title">集合與交通</h2>
                 <div class="grid md:grid-cols-2 gap-8 content-text">
@@ -786,8 +895,8 @@
             </div>
         </div>
 
-        <!-- 6. 準備物品清單 -->
-        <div class="slide" style="transform: translateX(500%);">
+        <!-- 5. 準備物品清單 -->
+        <div class="slide" style="transform: translateX(400%);">
             <div class="content-box">
                 <h2 class="slide-title">準備物品清單</h2>
                 <div class="card-bg p-6 rounded-3xl mb-5">
@@ -828,8 +937,8 @@
             </div>
         </div>
 
-        <!-- 7. 注意事項 -->
-        <div class="slide" style="transform: translateX(600%);">
+        <!-- 6. 注意事項 -->
+        <div class="slide" style="transform: translateX(500%);">
             <div class="content-box">
                 <h2 class="slide-title">注意事項</h2>
                 <div class="space-y-5 content-text">
@@ -849,76 +958,142 @@
             </div>
         </div>
 
-        <!-- 8. 行程安排 (Day 1 & Day 2) -->
-        <div class="slide" style="transform: translateX(700%);">
+        <!-- 7. 行程安排（單頁 Day 1–3 子分頁 ＋ 時間軸） -->
+        <div class="slide" style="transform: translateX(600%);">
             <div class="content-box">
-                <h2 class="slide-title" style="margin-bottom: 1.25rem;">行程安排</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Day 1 -->
-                    <div class="card-bg p-6 rounded-3xl flex flex-col">
-                        <div class="flex items-baseline justify-between border-b border-white/15 pb-3 mb-4">
-                            <h3 class="text-3xl font-black text-amber-400">Day 1</h3>
-                            <span class="text-base opacity-60 font-bold">12/27 (日)</span>
-                        </div>
-                        <div class="space-y-2.5 text-lg flex-1">
-                            <div class="flex justify-between"><span class="font-black text-amber-300">13:00～</span> <span>營位集合</span></div>
-                            <div class="flex justify-between"><span class="font-black">13:20～15:00</span> <span class="opacity-85">搭帳篷</span></div>
-                            <div class="flex justify-between text-amber-300 font-black"><span>15:00～17:00</span> <span>園區探索</span></div>
-                            <div class="flex justify-between"><span class="font-black">17:00～18:30</span> <span class="opacity-85">準備與享用晚膳</span></div>
-                            <div class="flex justify-between"><span class="font-black">18:30～20:00</span> <span class="opacity-85">晚間自由活動</span></div>
-                            <div class="flex justify-between"><span class="font-black">21:00～</span> <span class="opacity-70">梳洗就寢</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Day 2 -->
-                    <div class="card-bg p-6 rounded-3xl flex flex-col">
-                        <div class="flex items-baseline justify-between border-b border-white/15 pb-3 mb-4">
-                            <h3 class="text-3xl font-black text-amber-400">Day 2</h3>
-                            <span class="text-base opacity-60 font-bold">12/28 (一)</span>
-                        </div>
-                        <div class="space-y-1.5 text-base">
-                            <div class="flex justify-between"><span class="font-black">08:30～</span> <span class="opacity-85">起床</span></div>
-                            <div class="flex justify-between"><span class="font-black">08:30～10:00</span> <span class="opacity-85">用早膳</span></div>
-                            <div class="flex justify-between"><span class="font-black">10:00～12:00</span> <span class="opacity-85">晨光與晨讀</span></div>
-                            <div class="flex justify-between"><span class="font-black">12:00～13:30</span> <span class="opacity-85">準備與享用午膳</span></div>
-                            <div class="flex justify-between"><span class="font-black">13:40～14:40</span> <span class="opacity-85">高效小憩</span></div>
-                            <div class="flex justify-between text-amber-300 font-black"><span>15:00～17:00</span> <span>醒腦團體活動</span></div>
-                            <div class="flex justify-between"><span class="font-black">17:00～19:00</span> <span class="opacity-85">準備與享用晚膳</span></div>
-                            <div class="flex justify-between text-amber-300 font-black"><span>19:00～21:00</span> <span>晚間自由活動</span></div>
-                            <div class="flex justify-between"><span class="font-black">21:30～</span> <span class="opacity-70">梳洗就寢</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 9. 行程安排 (Day 3) -->
-        <div class="slide" style="transform: translateX(800%);">
-            <div class="content-box">
-                <h2 class="slide-title" style="margin-bottom: 1.5rem;">行程安排 (Day 3)</h2>
-                <div class="card-bg p-8 rounded-3xl flex items-center gap-8">
-                    <div class="w-1/3 border-r-2 border-white/10 pr-6">
-                        <h3 class="text-4xl font-black text-amber-400 mb-2">Day 3</h3>
-                        <p class="text-xl opacity-60">12/29 (二)</p>
-                    </div>
-                    <div class="w-2/3 space-y-4 text-xl pr-2">
-                        <div class="flex justify-between"><span class="font-black">08:30～</span> <span class="opacity-85">起床</span></div>
-                        <div class="flex justify-between"><span class="font-black">08:30～09:45</span> <span class="opacity-85">享用早膳 + 收行李</span></div>
-                        <div class="flex justify-between"><span class="font-black">09:45～11:00</span> <span class="opacity-85">場復收拾</span></div>
-                        <div class="pt-3 border-t border-white/10">
-                            <div class="flex justify-between text-amber-300 font-black text-2xl">
-                                <span>～11:00 前</span>
-                                <span>愉快回家 🚌</span>
+                <h2 class="slide-title" style="margin-bottom: 1.5rem;">行程安排</h2>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                    <!-- 左側：三天切換標籤 -->
+                    <div class="md:col-span-4 flex flex-col justify-between gap-4">
+                        <button type="button" class="day-tab active p-6 rounded-2xl text-left" onclick="switchDay(0)">
+                            <div class="flex items-baseline justify-between mb-1">
+                                <span class="text-2xl font-black text-amber-400">Day 1</span>
+                                <span class="text-sm opacity-70 font-bold">12/27 (日)</span>
                             </div>
-                            <p class="text-base opacity-70 mt-1 text-right">11:10 藍45 發車下山、到家記得在群組報平安噢～</p>
+                            <p class="text-base opacity-80">入營搭帳・園區探索</p>
+                        </button>
+                        <button type="button" class="day-tab p-6 rounded-2xl text-left" onclick="switchDay(1)">
+                            <div class="flex items-baseline justify-between mb-1">
+                                <span class="text-2xl font-black text-amber-400">Day 2</span>
+                                <span class="text-sm opacity-70 font-bold">12/28 (一)</span>
+                            </div>
+                            <p class="text-base opacity-80">晨光晨讀・團體同樂</p>
+                        </button>
+                        <button type="button" class="day-tab p-6 rounded-2xl text-left" onclick="switchDay(2)">
+                            <div class="flex items-baseline justify-between mb-1">
+                                <span class="text-2xl font-black text-amber-400">Day 3</span>
+                                <span class="text-sm opacity-70 font-bold">12/29 (二)</span>
+                            </div>
+                            <p class="text-base opacity-80">早膳場復・平安下山</p>
+                        </button>
+                    </div>
+
+                    <!-- 右側：視覺化時間軸 -->
+                    <div class="md:col-span-8 card-bg p-8 rounded-3xl flex flex-col justify-center">
+                        <!-- Day 1 時間軸 -->
+                        <div class="day-panel timeline text-lg">
+                            <div class="timeline-item">
+                                <span class="timeline-dot highlight"></span>
+                                <div>
+                                    <span class="font-black text-amber-300">營位集合 → 搭帳篷</span>
+                                    <p class="text-sm opacity-60">13:00 集合，13:20–15:00 搭設帳篷</p>
+                                </div>
+                                <span class="font-black text-amber-300 whitespace-nowrap">13:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="font-black text-amber-300">園區探索</span>
+                                <span class="font-bold opacity-80 whitespace-nowrap">15:00–17:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">準備與享用晚膳</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">17:00–18:30</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="font-black text-amber-300">晚間自由活動</span>
+                                <span class="font-bold opacity-80 whitespace-nowrap">18:30–20:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-70">梳洗就寢</span>
+                                <span class="font-bold opacity-60 whitespace-nowrap">21:00～</span>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 時間軸 -->
+                        <div class="day-panel hidden timeline text-base">
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">起床用早膳</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">08:30–10:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-90">晨光與晨讀</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">10:00–12:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">午膳時間</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">12:00–13:30</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">高效小憩</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">13:40–14:40</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="font-black text-amber-300">醒腦團體活動</span>
+                                <span class="font-bold opacity-80 whitespace-nowrap">15:00–17:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">晚膳時間</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">17:00–19:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="font-black text-amber-300">晚間自由活動</span>
+                                <span class="font-bold opacity-80 whitespace-nowrap">19:00–21:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-70">梳洗就寢</span>
+                                <span class="font-bold opacity-60 whitespace-nowrap">21:30～</span>
+                            </div>
+                        </div>
+
+                        <!-- Day 3 時間軸 -->
+                        <div class="day-panel hidden timeline text-lg">
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">起床早膳 ＋ 收行李</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">08:30–09:45</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot"></span>
+                                <span class="opacity-85">場復收拾</span>
+                                <span class="font-bold opacity-65 whitespace-nowrap">09:45–11:00</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-dot highlight"></span>
+                                <div>
+                                    <span class="font-black text-amber-300 text-xl">愉快回家 🚌</span>
+                                    <p class="text-sm opacity-75 mt-1">11:10 藍45 發車下山、到家記得在群組報平安噢～</p>
+                                </div>
+                                <span class="font-black text-amber-300 whitespace-nowrap">11:00 前</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 10. 結尾頁 -->
-        <div class="slide" style="transform: translateX(900%);">
+        <!-- 8. 結尾頁 -->
+        <div class="slide" style="transform: translateX(700%);">
             <div class="text-center w-full px-4">
                 <h1 class="text-[5.5rem] md:text-[7rem] font-black mb-4 leading-none text-amber-300">Cozy Winter Camp</h1>
                 <p class="text-2xl md:text-3xl opacity-60 italic mb-8">圍著暖光與笑聲，度過最溫馨的冬日森林露營</p>
@@ -946,7 +1121,7 @@
 
     <!-- 版本標記 -->
     <div style="position: fixed; bottom: 10px; right: 12px; font-size: 0.7rem; opacity: 0.25; pointer-events: none; z-index: 100;">
-        20261227.2v
+        20261227.3v
     </div>
 
     <button id="prev-slide" class="nav-button" aria-label="上一頁">
@@ -998,7 +1173,16 @@
         const slides = document.querySelectorAll('.slide');
         const prevBtn = document.getElementById('prev-slide');
         const nextBtn = document.getElementById('next-slide');
+        const topNav = document.getElementById('top-nav');
+        const navPills = document.querySelectorAll('.nav-pill');
+        const dayTabs = document.querySelectorAll('.day-tab');
+        const dayPanels = document.querySelectorAll('.day-panel');
         let current = 0;
+
+        window.switchDay = function (dayIndex) {
+            dayTabs.forEach((tab, i) => tab.classList.toggle('active', i === dayIndex));
+            dayPanels.forEach((panel, i) => panel.classList.toggle('hidden', i !== dayIndex));
+        };
 
         // 防抖機制，避免快速點擊、連續滾輪或 Ghost Click 造成跳頁
         let lastTransitionTime = 0;
@@ -1019,6 +1203,14 @@
             });
             prevBtn.disabled = current === 0;
             nextBtn.disabled = current === slides.length - 1;
+
+            // 頂部膠囊導覽列（封面隱藏，內頁高亮顯示）
+            if (topNav) {
+                topNav.classList.toggle('nav-hidden', current === 0);
+            }
+            navPills.forEach((pill, i) => {
+                pill.classList.toggle('active', i === current);
+            });
 
             // 背景動態景深虛化（第 0 頁清晰，內頁模糊）
             const bgContainer = document.getElementById('bg-container');
