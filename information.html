@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <base target="_top">
-    <meta name="version" content="20261227.4v">
+    <meta name="version" content="20261227.5v">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>冬季森林的露營 - 行前說明手冊</title>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -1095,15 +1095,18 @@
                 <p class="text-2xl md:text-3xl opacity-60 italic mb-8">圍著暖光與笑聲，度過最溫馨的冬日森林露營</p>
 
                 <div class="mx-auto max-w-2xl cursor-pointer card-bg p-6 mb-8 rounded-3xl border-l-[8px] border-amber-400 hover:bg-white/10 transition-all transform hover:scale-105"
-                    onclick="document.getElementById('wish-answer').classList.toggle('hidden'); document.getElementById('wish-hint').classList.toggle('hidden');">
+                    onclick="document.getElementById('joke-answer').classList.toggle('hidden'); document.getElementById('joke-hint').classList.toggle('hidden');">
                     <div class="flex items-center justify-center gap-3 mb-2">
-                        <span class="text-3xl">☀️</span>
-                        <p class="text-2xl font-bold">出發前大家一起默唸的咒語是什麼？</p>
+                        <span class="text-3xl">🍇</span>
+                        <p class="text-2xl font-bold">葡萄被點名的時候會回答什麼？</p>
                     </div>
-                    <p id="wish-hint" class="text-base opacity-50 mt-2 font-bold animate-pulse">（點擊一起祈晴）</p>
-                    <div id="wish-answer" class="hidden mt-5 pt-5 border-t border-white/20">
-                        <p class="text-3xl font-black text-amber-300 mb-2">「拜託別下雨啊！」🙏</p>
-                        <p class="text-lg opacity-90">願冬日暖陽照進三峽山林，讓我們乾爽搭帳、開心玩桌遊！</p>
+                    <p id="joke-hint" class="text-base opacity-50 mt-2 font-bold animate-pulse">（點擊看答案）</p>
+                    <div id="joke-answer" class="hidden mt-5 pt-5 border-t border-white/20">
+                        <p class="text-4xl font-black text-amber-300 mb-3">葡萄柚！🙋</p>
+                        <p class="text-2xl font-bold opacity-90 leading-relaxed">
+                            因為...<br>
+                            <span class="text-amber-200 font-black text-3xl">「葡萄有」</span>！
+                        </p>
                     </div>
                 </div>
 
@@ -1117,7 +1120,7 @@
 
     <!-- 版本標記 -->
     <div style="position: fixed; bottom: 10px; right: 12px; font-size: 0.7rem; opacity: 0.25; pointer-events: none; z-index: 100;">
-        20261227.4v
+        20261227.5v
     </div>
 
     <button id="prev-slide" class="nav-button" aria-label="上一頁">
